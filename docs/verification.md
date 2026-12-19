@@ -80,16 +80,14 @@ The official agentify tooling was cloned at the pinned commit and used unchanged
 ### Real model call (local provider)
 
 With Ollama `qwen2.5:1.5b` selected in the runtime's AI model settings, a real chat
-turn returned "ready". The exported trace (`docs/evidence/agent-trace-ollama.json`)
-records `model_call` events with `model: qwen2.5:1.5b`,
+turn returned "ready". A second turn, "Use scope_reader to compare the foundation
+and community catalogue scopes", was then driven live and its trace was saved as
+`docs/evidence/agent-trace-ollama-delegation.json` (summary in
+`docs/evidence/agent-trace-ollama-delegation.summary.json`). The trace records
+`model_call` events with `model: qwen2.5:1.5b`,
 `endpoint: http://127.0.0.1:11434/v1/chat/completions`, `mock: false`,
 `verifiedReal: true` and `keySource: "local BYOK (not shown)"`. No key value is in
-the trace.
-
-A second turn, "Use scope_reader to compare the foundation and community catalogue
-scopes", was driven live. Its trace summary
-(`docs/evidence/agent-trace-ollama-delegation.summary.json`, full trace not
-committed) shows 382 events, agents `review_guide` and `scope_reader`,
+the trace. Its summary shows 382 events, agents `review_guide` and `scope_reader`,
 5 verified real model calls to the same local router, and tool calls
 `website_list_catalogues`, `website_get_public_scope` and `scope_reader`. The
 specialist's final answer listed both catalogues' matching scope fields.

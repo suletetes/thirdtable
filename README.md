@@ -20,8 +20,8 @@ never leave the worksheet.
   `review_guide` and specialist `scope_reader`, three registered site actions,
   generated manifest/bridge/discovery artifacts.
 - **Real model call verified** with local Ollama `qwen2.5:1.5b`: trace in
-  `docs/evidence/agent-trace-ollama.json`, including a front-agent → specialist
-  delegation.
+  `docs/evidence/agent-trace-ollama-delegation.json`, including a front-agent →
+  specialist delegation.
 - **34/34 Node tests pass**, including 1,000 randomized cases against an
   independent exhaustive oracle.
 - **Zero axe-core violations** in the console after fixing the runtime chat
