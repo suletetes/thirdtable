@@ -25,6 +25,16 @@ const snapshot = (revision, records, { complete = true, archiveKnown = false } =
   protocol: 'tt.import/1', revision, scope, complete, archiveKnown, records,
 });
 
+test('a CDN-style release path prefix (with @version) is accepted', () => {
+  const state = createReviewState();
+  const origin = 'https://fastly.jsdelivr.net';
+  const prefix = '/gh/suletetes/thirdtable@main/deploy/sites/foundation/releases/';
+  const cdnRecord = { ...F1, source: `${origin}${prefix}F1-1.html` };
+  const result = applyImport(state, snapshot(1, [{ record: cdnRecord, provenance: { ...provenance('foundation', origin), releasePathPrefix: prefix } }]));
+  assert.equal(result.accepted, true);
+  assert.equal(state.records.length, 1);
+});
+
 test('monotonic snapshots: stale and repeated revisions are rejected', () => {
   const state = createReviewState();
   const first = applyImport(state, snapshot(1, [entry(F1), entry(C1)]));

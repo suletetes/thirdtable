@@ -117,20 +117,38 @@ page meet the Stage 1 criteria.` All S, M, L, N, F, R and P checks pass except:
 
 ## Public deployment
 
+Primary (Vercel, authenticated CLI):
+
 | Unit | Public origin | Host |
 |---|---|---|
-| Review console | `https://suletetes.github.io/thirdtable/` | GitHub Pages (`gh-pages` branch) |
-| Private worksheet | `https://cdn.jsdelivr.net` | jsDelivr mirror of the repository |
+| Review console | `https://console-five-omega.vercel.app` | Vercel |
+| Private worksheet | `https://third-table-worksheet.vercel.app` | Vercel |
 | Foundation | `https://fastly.jsdelivr.net` | jsDelivr mirror |
 | Community | `https://gcore.jsdelivr.net` | jsDelivr mirror |
 | Archive | `https://testingcf.jsdelivr.net` | jsDelivr mirror |
 
-All five origins answer 200 with `Access-Control-Allow-Origin: *` for the public
-files (verified with curl). The CDN origins are mirrors of one repository with one
-author: distinct origins are a technical boundary, not institutional independence.
-GitHub Pages cannot set response headers, so the console has no CSP header and
-`runtime/sandbox-worker.js` cannot get its dedicated CSP there; the worksheet keeps
-its hash-pinned meta CSP because it is a single static page.
+Secondary console deployment: `https://suletetes.github.io/thirdtable/`
+(GitHub Pages). All origins answer 200 with `Access-Control-Allow-Origin: *` for
+the public files. The CDN origins are mirrors of one repository with one author:
+distinct origins are a technical boundary, not institutional independence.
+
+The official checker was run against the Vercel console:
+`Result: PASS` (all S/M/L/N/F/R/P checks pass; `M4` warns about the loopback
+default router; `P2` and `P4` are INFO). The summary is committed as
+`docs/evidence/conformance-vercel.json`. The public page was also driven by hand:
+after consenting to the three publishers and importing, the worksheet showed 3
+possible Grade 7 counts, "Already exposed under this rule", the exact draft
+reducing it to 1, and "No positive suggestion".
+
+Vercel sends the real headers the GitHub Pages deployment cannot: CSP with
+`frame-ancestors 'none'` on the console, a separate `frame-ancestors` policy for
+the worksheet, `no-referrer`, `nosniff`, `no-store`, CORS on the public agent
+files, and the sandbox-worker CSP.
+
+jsDelivr serves HTML as `text/plain` with `nosniff`, so the worksheet could not
+be framed from the CDN and now runs on Vercel. Individual jsDelivr mirror hosts
+also showed transient 404s for a file another host served; a refresh in the app
+recovered it.
 
 ## Not tested
 

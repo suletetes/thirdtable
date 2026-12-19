@@ -7,7 +7,8 @@ browser worksheet. Public publisher records are collected from separate origins
 only after explicit consent; the private draft, the comparison and the decision
 never leave the worksheet.
 
-**Live demo:** <https://suletetes.github.io/thirdtable/>
+**Live demo:** <https://console-five-omega.vercel.app/>
+**Private worksheet (public origin):** <https://third-table-worksheet.vercel.app/>
 **Repository:** <https://github.com/suletetes/thirdtable>
 
 ## Verified status

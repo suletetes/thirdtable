@@ -40,7 +40,7 @@ function provenanceError(provenance) {
   let origin;
   try { origin = new URL(provenance.origin).origin; } catch { return 'provenance.origin must be an origin'; }
   if (origin !== provenance.origin) return 'provenance.origin must be a bare origin';
-  if (typeof provenance.releasePathPrefix !== 'string' || !/^\/[A-Za-z0-9._/-]*$/.test(provenance.releasePathPrefix)) return 'provenance.releasePathPrefix is invalid';
+  if (typeof provenance.releasePathPrefix !== 'string' || !/^\/[A-Za-z0-9._@/-]*$/.test(provenance.releasePathPrefix)) return 'provenance.releasePathPrefix is invalid';
   if (typeof provenance.retrievedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(provenance.retrievedAt)) return 'provenance.retrievedAt must be an ISO instant';
   if (typeof provenance.sourceId !== 'string' || !SOURCE_ID.test(provenance.sourceId)) return 'provenance.sourceId is invalid';
   if (typeof provenance.archive !== 'boolean') return 'provenance.archive must be boolean';

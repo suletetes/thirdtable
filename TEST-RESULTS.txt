@@ -2,215 +2,221 @@
 # Subtest: the third-origin installation validates against the public contract
 ok 1 - the third-origin installation validates against the public contract
   ---
-  duration_ms: 6.9071
+  duration_ms: 6.417
   type: 'test'
   ...
 # Subtest: a clean copy of the adapter installs with a new publisher id and origin
 ok 2 - a clean copy of the adapter installs with a new publisher id and origin
   ---
-  duration_ms: 18.4161
+  duration_ms: 18.3008
   type: 'test'
   ...
 # Subtest: the checker refuses a catalogue that breaks the contract
 ok 3 - the checker refuses a catalogue that breaks the contract
   ---
-  duration_ms: 14.6128
+  duration_ms: 16.2399
   type: 'test'
   ...
 # Subtest: the committed worksheet equals a fresh build (no inline drift)
 ok 4 - the committed worksheet equals a fresh build (no inline drift)
   ---
-  duration_ms: 6.8348
+  duration_ms: 7.126
   type: 'test'
   ...
 # Subtest: CSP pins the exact inline script and style by hash; no unsafe-inline
 ok 5 - CSP pins the exact inline script and style by hash; no unsafe-inline
   ---
-  duration_ms: 2.5041
+  duration_ms: 2.0965
   type: 'test'
   ...
 # Subtest: the worksheet cannot reach the network, storage or its parent
 ok 6 - the worksheet cannot reach the network, storage or its parent
   ---
-  duration_ms: 3.0191
+  duration_ms: 4.497
   type: 'test'
   ...
 # Subtest: the inlined bundle parses as one script
 ok 7 - the inlined bundle parses as one script
   ---
-  duration_ms: 4.5044
+  duration_ms: 5.162
   type: 'test'
   ...
 # Subtest: the fixed method note is constant and carries no private values
 ok 8 - the fixed method note is constant and carries no private values
   ---
-  duration_ms: 0.6579
+  duration_ms: 0.9954
   type: 'test'
   ...
 # Subtest: strict JSON rejects duplicate keys, trailing content and oversized payloads
 ok 9 - strict JSON rejects duplicate keys, trailing content and oversized payloads
   ---
-  duration_ms: 3.8251
+  duration_ms: 4.5125
   type: 'test'
   ...
 # Subtest: bounded body reader aborts an oversized streaming response
 ok 10 - bounded body reader aborts an oversized streaming response
   ---
-  duration_ms: 46.33
+  duration_ms: 54.3674
   type: 'test'
   ...
 # Subtest: the three published catalogues validate against their origins
 ok 11 - the three published catalogues validate against their origins
   ---
-  duration_ms: 5.7641
+  duration_ms: 7.6329
   type: 'test'
   ...
 # Subtest: structural violations are rejected field by field
 ok 12 - structural violations are rejected field by field
   ---
-  duration_ms: 2.0002
+  duration_ms: 2.1648
   type: 'test'
   ...
 # Subtest: catalogues reject unknown keys, wrong publishers, oversized lists and non-object bodies
 ok 13 - catalogues reject unknown keys, wrong publishers, oversized lists and non-object bodies
   ---
-  duration_ms: 0.9545
+  duration_ms: 1.1973
   type: 'test'
   ...
 # Subtest: scope matching separates compatible, explained exclusion and blocker
 ok 14 - scope matching separates compatible, explained exclusion and blocker
   ---
-  duration_ms: 1.7373
+  duration_ms: 3.7439
   type: 'test'
   ...
 # Subtest: scope codebook strings are exact and bounded
 ok 15 - scope codebook strings are exact and bounded
   ---
-  duration_ms: 0.2678
+  duration_ms: 0.3031
   type: 'test'
   ...
-# N05 hardware: Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz ┬À median 0.50 ms ┬À p95 0.62 ms
+# N05 hardware: Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz ┬À median 0.50 ms ┬À p95 0.97 ms
 # Subtest: TT-01 canonical case is computed, not hardcoded
 ok 16 - TT-01 canonical case is computed, not hardcoded
   ---
-  duration_ms: 8.7782
+  duration_ms: 10.6218
   type: 'test'
   ...
 # Subtest: archive recomputes 18 to 3 and yields no positive suggestion
 ok 17 - archive recomputes 18 to 3 and yields no positive suggestion
   ---
-  duration_ms: 5.8577
+  duration_ms: 6.8564
   type: 'test'
   ...
 # Subtest: contradictory public evidence and incompatible drafts are separate states
 ok 18 - contradictory public evidence and incompatible drafts are separate states
   ---
-  duration_ms: 0.6003
+  duration_ms: 0.4617
   type: 'test'
   ...
 # Subtest: invalid input is rejected before analysis
 ok 19 - invalid input is rejected before analysis
   ---
-  duration_ms: 1.2798
+  duration_ms: 2.0613
   type: 'test'
   ...
 # Subtest: hand-calculated regression fixtures from the specification
 ok 20 - hand-calculated regression fixtures from the specification
   ---
-  duration_ms: 9.4904
+  duration_ms: 9.2594
   type: 'test'
   ...
 # Subtest: a public constraint can already settle the goal without overriding escalation
 ok 21 - a public constraint can already settle the goal without overriding escalation
   ---
-  duration_ms: 1.8231
+  duration_ms: 1.9527
   type: 'test'
   ...
 # Subtest: the exact total never becomes an observation in another scenario
 ok 22 - the exact total never becomes an observation in another scenario
   ---
-  duration_ms: 9.2703
+  duration_ms: 9.779
   type: 'test'
   ...
 # Subtest: independent exhaustive oracle over 1000 generated cases
 ok 23 - independent exhaustive oracle over 1000 generated cases
   ---
-  duration_ms: 47.1433
+  duration_ms: 51.1173
   type: 'test'
   ...
 # Subtest: witnesses are real and the archive removes the earlier example
 ok 24 - witnesses are real and the archive removes the earlier example
   ---
-  duration_ms: 0.6065
+  duration_ms: 0.5263
   type: 'test'
   ...
 # Subtest: edge capacity zero is valid and exact
 ok 25 - edge capacity zero is valid and exact
   ---
-  duration_ms: 0.2864
+  duration_ms: 0.2636
   type: 'test'
   ...
 # Subtest: N05: TT-01 review p95 stays under 250 ms over 100 warm runs
 ok 26 - N05: TT-01 review p95 stays under 250 ms over 100 warm runs
   ---
-  duration_ms: 53.042
+  duration_ms: 57.3985
+  type: 'test'
+  ...
+# Subtest: a CDN-style release path prefix (with @version) is accepted
+ok 27 - a CDN-style release path prefix (with @version) is accepted
+  ---
+  duration_ms: 6.0449
   type: 'test'
   ...
 # Subtest: monotonic snapshots: stale and repeated revisions are rejected
-ok 27 - monotonic snapshots: stale and repeated revisions are rejected
+ok 28 - monotonic snapshots: stale and repeated revisions are rejected
   ---
-  duration_ms: 7.2446
+  duration_ms: 3.0334
   type: 'test'
   ...
 # Subtest: known archive is sticky and a missing known record makes the review incomplete
-ok 28 - known archive is sticky and a missing known record makes the review incomplete
+ok 29 - known archive is sticky and a missing known record makes the review incomplete
   ---
-  duration_ms: 1.6918
+  duration_ms: 1.7822
   type: 'test'
   ...
 # Subtest: invalidation clears a pending decision and stale results cannot be accepted
-ok 29 - invalidation clears a pending decision and stale results cannot be accepted
+ok 30 - invalidation clears a pending decision and stale results cannot be accepted
   ---
-  duration_ms: 1.5971
+  duration_ms: 0.9569
   type: 'test'
   ...
 # Subtest: same identity with different facts is a provenance conflict until adjudicated
-ok 30 - same identity with different facts is a provenance conflict until adjudicated
+ok 31 - same identity with different facts is a provenance conflict until adjudicated
   ---
-  duration_ms: 1.2808
+  duration_ms: 1.0368
   type: 'test'
   ...
 # Subtest: a changed later revision is retained as a conflict and adjudication picks the valid set
-ok 31 - a changed later revision is retained as a conflict and adjudication picks the valid set
+ok 32 - a changed later revision is retained as a conflict and adjudication picks the valid set
   ---
-  duration_ms: 1.0992
+  duration_ms: 1.8947
   type: 'test'
   ...
 # Subtest: identical records deduplicate and incompatible scopes are refused
-ok 32 - identical records deduplicate and incompatible scopes are refused
+ok 33 - identical records deduplicate and incompatible scopes are refused
   ---
-  duration_ms: 1.0756
+  duration_ms: 1.8581
   type: 'test'
   ...
 # Subtest: malformed provenance and protocols fail closed
-ok 33 - malformed provenance and protocols fail closed
+ok 34 - malformed provenance and protocols fail closed
   ---
-  duration_ms: 1.992
+  duration_ms: 0.3005
   type: 'test'
   ...
 # Subtest: history entries are immutable and reset clears every private trace
-ok 34 - history entries are immutable and reset clears every private trace
+ok 35 - history entries are immutable and reset clears every private trace
   ---
-  duration_ms: 1.1933
+  duration_ms: 0.8016
   type: 'test'
   ...
-1..34
-# tests 34
+1..35
+# tests 35
 # suites 0
-# pass 34
+# pass 35
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 280.3537
+# duration_ms 307.6183
 
