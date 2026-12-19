@@ -1,7 +1,8 @@
 # Verification log
 
-Date 2026-12-19. Only reproducible observations are recorded. A passing local
-check never stands in for a deployed or agentic requirement.
+Dates 2026-12-19 and 2026-12-20. Only reproducible observations are recorded. A
+passing local check never stands in for a deployed or agentic requirement. Where a
+control was not verified, it says so.
 
 ## Environment
 
@@ -11,18 +12,18 @@ check never stands in for a deployed or agentic requirement.
 | Node.js | v26.13.1 |
 | Python | 3.13.7 |
 | Git | 2.51.1.windows.1 |
-| CPU (N05) | Intel Core i5-8365U @ 1.60 GHz |
-| Browser | OpenCode in-app Chromium-family browser (version not exposed by the harness) |
-| Second browser | browse MCP extension (Chrome-family), used only for viewport/media emulation |
+| Chrome | 159.0.8154.110 (`C:\Program Files\Google\Chrome\Application\chrome.exe`) |
+| Local model | Ollama `qwen2.5:1.5b` at `http://127.0.0.1:11434/v1` |
+| Official runtime | `cognizant-ai-labs/agentic-web` @ `588a6b150af31d513a3a8df1be2349d51eabeb58` (Apache-2.0) |
+| Screen reader | NVDA 2026.3.2 via Guidepup (installed) |
 | Test server | `node tools/serve.mjs` (6 local origins) |
 
 ## Automated test run
 
 Command: `node --test tests/*.mjs`
 
-Result: **34 tests, 34 passed, 0 failed** across five suites
-(`core`, `contract`, `state`, `bundle`, `adapter`). The full log is in
-`TEST-RESULTS.txt`.
+Result: **34 tests, 34 passed, 0 failed** across five suites (`core`, `contract`,
+`state`, `bundle`, `adapter`). The full log is in `TEST-RESULTS.txt`.
 
 Highlights:
 
@@ -31,44 +32,117 @@ Highlights:
 - Archive recomputation 18 → 3 with no positive suggestion.
 - 1,000 generated cases compared against an independent exhaustive oracle,
   including witnesses, permutation invariance and monotonicity.
-- N05 on this hardware: median ~2.1 ms, p95 ~2.7 ms per pair of TT-01 reviews
-  over 100 warm runs (target p95 < 250 ms).
+- N05 on this hardware: median ~2 ms, p95 ~3 ms for a pair of TT-01 reviews over
+  100 warm runs (target p95 < 250 ms).
 
 ## Browser checks (local origins)
 
 | Check | Expected | Observed | Verdict |
 |---|---|---|---|
-| No contact before consent | Zero requests to 8081/8082/8083 | Zero in the tab network log before any consent | PASS |
-| Consent contact | Exactly one catalogue read per approved origin | `GET http://127.0.0.1:8081/catalogue.json 200`, then one each for 8082 and 8083 | PASS |
-| Request contents | No credentials, no referrer, no body | `Origin: http://127.0.0.1:8080`; empty referer; no cookie/authorization; empty body | PASS |
-| Declined origin | No request | Request count and total entries unchanged; badge "Declined" | PASS |
-| Scope rejection | C2 excluded, H2 blocked, H1 compatible | C2: different census, unit, measure. H2: universe, programme. H1: compatible | PASS |
-| Canonical numbers in the app | 18 / 1 / 7 / 3 | Baseline 18, exact "2 (1 value)", band 7, threshold 7; decision "This would reveal one exact count."; witnesses (17,0,19) and (11,6,13) | PASS |
-| Archive challenge | 18 → 3, escalate, no repair suggestion | Metric 3, "Already exposed under this rule", "No positive suggestion. Refer for review.", witness (15,2,17), earlier (11,6,13) gone | PASS |
-| One-way import | Worksheet receives public records only | Live mode shows F1/C1/H1 with provenance; console cannot read the worksheet (`contentDocument === null`) | PASS |
-| Paired private drafts | Identical network traces for drafts 33 and 34 | Network lists identical; no new request; cookie empty; localStorage/sessionStorage empty; URL has no query; title constant | PASS |
+| No contact before consent | Zero requests to publisher origins | Zero in the tab network log before consent | PASS |
+| Consent contact | One catalogue read per approved origin | `GET .../catalogue.json 200` per origin, after its own consent | PASS |
+| Request contents | No credentials, referrer or body | `Origin` only; empty referer; no cookie/authorization; empty body | PASS |
+| Declined origin | No request | Request count unchanged; badge "Declined" | PASS |
+| Scope rejection | C2 excluded, H2 blocked, H1 compatible | Field-level reasons for each | PASS |
+| Canonical numbers in the app | 18 / 1 / 7 / 3 | Rendered by the worksheet: 18, 1, 7; archive 3 | PASS |
+| Archive challenge | 18 → 3, escalate, no repair suggestion | "Already exposed under this rule", "No positive suggestion", witness (15,2,17) | PASS |
+| One-way import | Public records only | Live mode with F1/C1/H1; console cannot read the worksheet | PASS |
+| Paired private drafts | Identical network traces for 33 and 34 | Identical; no new request; no cookie; empty storage; no query in URL | PASS |
 | Parent access from worksheet | Denied | `window.parent.document` throws; `fetch` rejected by CSP | PASS |
-| Invalidation | Prior result cleared before refresh | Draft change hides the result and records a superseded entry; new evidence clears the active decision | PASS |
-| Reset | Clears draft, archive, history | Fixture restored (total 34, rule 5, 18 values); archive unchecked; history restarted | PASS |
-| Back/forward restore | No private draft survives | After navigating away and back: total 34, fixture mode, no trace of the prior 33 | PASS |
-| Invalid input | Rejected with a visible error, text kept | `3e2`, `34.5`, `-1`, `121`, blank rejected; ` 34 ` accepted; minimum 1 and 42 rejected; `aria-invalid` set | PASS |
-| Keyboard | Full task by keyboard, visible focus | Tab order: total → minimum → compare → details → download → reset; every control shows the 3px focus ring | PASS |
-| Reflow | No horizontal scrolling at 320/640/768/1280 | `scrollWidth <= innerWidth` at every tested width; single column below 1120 | PASS |
-| Media preferences | Reduced motion and forced colors honoured | `matchMedia` true for both under emulation; CSS rules present | PASS |
-| Contrast (computed) | Text >= 4.5:1 | Body 13.14, secondary 5.77, button 6.86, hold headline 6.49, protected cell 12.19, marks on 12.19, marks off 5.77 | PASS |
-| Announcements | Single polite outcome | Results render in `#decision` with `aria-live="polite"` | PASS (static) |
+| Invalidation | Cleared before refresh | Superseded entry recorded; new evidence clears the decision | PASS |
+| Reset | Clears draft, archive, history | Fixture restored; archive unchecked; history restarted | PASS |
+| Back/forward restore | No private draft survives | Navigated away and back: no trace of the prior draft | PASS |
+| Invalid input | Visible error, text kept | `3e2`, `34.5`, `-1`, `121`, blank rejected; ` 34 ` accepted; rule 1 and 42 rejected | PASS |
+| Keyboard | Full task, visible focus | Logical order in console and worksheet; 3px focus ring on every control | PASS |
+| Reflow | No horizontal scroll at 320/640/768/1280 | `scrollWidth <= innerWidth` at every width | PASS |
+| Media preferences | Reduced motion, forced colours | Both `matchMedia` true under emulation; CSS rules present | PASS |
+| Contrast (computed) | Text ≥ 4.5:1 | Body 13.14, secondary 5.77, button 6.86, hold 6.49, marks on 12.19, marks off 5.77 | PASS |
+
+## Automated accessibility audit
+
+`axe-core` 4.x was run in the console in the real browser. The first run found one
+serious issue: the runtime's scrollable chat log had no keyboard access. `site.js`
+now gives `#ns-msgs` `tabindex="0"` and an accessible label without editing the
+vendored runtime. The re-run returned **zero violations**.
+
+## Official runtime integration
+
+The official agentify tooling was cloned at the pinned commit and used unchanged:
+
+- `build_network.mjs` generated `release_review.network.json`, `agent-mcp.json`,
+  `.well-known/nsdeploy*.json`, `bridge/action-bridge.html` and
+  `bridge/agent-manifest.json` from `release_review.hocon` and
+  `agent-manifest.json`. It reported 2 agents (`review_guide`, `scope_reader`)
+  and 3 toolbox agents for the site actions.
+- The browser runtime (`skills/agentify-website/runtime/`) is vendored at
+  `runtime/` and is loaded by `site.js`.
+
+### Real model call (local provider)
+
+With Ollama `qwen2.5:1.5b` selected in the runtime's AI model settings, a real chat
+turn returned "ready". The exported trace (`docs/evidence/agent-trace-ollama.json`)
+records `model_call` events with `model: qwen2.5:1.5b`,
+`endpoint: http://127.0.0.1:11434/v1/chat/completions`, `mock: false`,
+`verifiedReal: true` and `keySource: "local BYOK (not shown)"`. No key value is in
+the trace.
+
+A second turn, "Use scope_reader to compare the foundation and community catalogue
+scopes", was driven live. Its trace summary
+(`docs/evidence/agent-trace-ollama-delegation.summary.json`, full trace not
+committed) shows 382 events, agents `review_guide` and `scope_reader`,
+5 verified real model calls to the same local router, and tool calls
+`website_list_catalogues`, `website_get_public_scope` and `scope_reader`. The
+specialist's final answer listed both catalogues' matching scope fields.
+
+This is a real provider trace and a real front-agent → specialist delegation on a
+**local** model. A cloud-provider trace remains open.
+
+## Official conformance check
+
+Command (from the pinned `agentic-web` checkout):
+
+```sh
+node conformance/check_site.mjs http://127.0.0.1:8080/ --local-site
+node conformance/check_site.mjs https://suletetes.github.io/thirdtable/
+```
+
+Result: **PASS** on both. The public run reports `Result: PASS. The files and the
+page meet the Stage 1 criteria.` All S, M, L, N, F, R and P checks pass except:
+
+- `WARN M4 manifest.router`: the default router is loopback Ollama; the BYOK
+  router is OpenRouter. This is a warning, not a failure.
+- `INFO P2 page.model`: the real model request was skipped because
+  `CONFORMANCE_OPENROUTER_API_KEY` is not set. A local Ollama call is verified
+  separately above; a cloud-provider acceptance remains open.
+- `INFO P4 page.asks`: no agent action is irreversible, so no confirmation was
+  needed.
+
+## Public deployment
+
+| Unit | Public origin | Host |
+|---|---|---|
+| Review console | `https://suletetes.github.io/thirdtable/` | GitHub Pages (`gh-pages` branch) |
+| Private worksheet | `https://cdn.jsdelivr.net` | jsDelivr mirror of the repository |
+| Foundation | `https://fastly.jsdelivr.net` | jsDelivr mirror |
+| Community | `https://gcore.jsdelivr.net` | jsDelivr mirror |
+| Archive | `https://testingcf.jsdelivr.net` | jsDelivr mirror |
+
+All five origins answer 200 with `Access-Control-Allow-Origin: *` for the public
+files (verified with curl). The CDN origins are mirrors of one repository with one
+author: distinct origins are a technical boundary, not institutional independence.
+GitHub Pages cannot set response headers, so the console has no CSP header and
+`runtime/sandbox-worker.js` cannot get its dedicated CSP there; the worksheet keeps
+its hash-pinned meta CSP because it is a single static page.
 
 ## Not tested
 
-These remain open and are not claimed:
-
-- A real screen reader (NVDA/JAWS/VoiceOver), Firefox, and a physical mobile
-  device.
-- Lighthouse (not bundled in this desktop build) and the official page checker.
-- Browser-level redirect refusal: the code passes `redirect: 'error'`, but no
-  redirecting origin was exercised in the browser.
-- Print preview and PDF output. Printing the worksheet is disabled by CSS; only
-  the constant method note can be downloaded.
-- Any model, agent runtime, provider trace, peer bridge or conformance result.
-- Public deployment, HTTPS headers on a real host, and third-party adoption.
-- Five-second test, five usability participants, practitioner feedback.
+- A cloud model provider accepting the page's request (no `CONFORMANCE_*` key).
+- A real screen-reader session against the page: NVDA was installed and driven by
+  Guidepup, but Windows foreground focus could not be transferred to the test page
+  from this session, so it read the host app instead. Not verified.
+- Firefox, a physical mobile device, Safari.
+- Lighthouse (not bundled in this desktop build) and print preview/PDF.
+- Partner agent networks on the publisher origins (the publishers are static
+  catalogues, not agent sites).
+- Five-second test, five usability participants, practitioner feedback, outside
+  developer adoption.

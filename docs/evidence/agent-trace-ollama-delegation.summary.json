@@ -1,0 +1,20 @@
+{
+  "events": 382,
+  "agents": [
+    "review_guide",
+    "scope_reader"
+  ],
+  "models": [
+    "qwen2.5:1.5b"
+  ],
+  "routers": [
+    "127.0.0.1:11434"
+  ],
+  "realModelCalls": 5,
+  "toolCalls": [
+    "website_list_catalogues",
+    "website_get_public_scope",
+    "scope_reader"
+  ],
+  "answer": "The foundation and community catalogues declare the same review scope, with the following details:\n\n- **Universe**: north-2026-tutoring-register-v1\n- **Programm"
+}
