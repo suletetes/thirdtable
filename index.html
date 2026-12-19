@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Third Table · What would this report reveal?</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="console.mjs"></script>
+</head>
+<body>
+<header class="site-header">
+  <strong class="wordmark">▥ Third Table</strong>
+  <span class="mono">Method / 01 · Synthetic exercise</span>
+</header>
+<main>
+  <section class="hero" aria-labelledby="page-title">
+    <p class="eyebrow">Publication review / North District</p>
+    <h1 id="page-title">What would this report reveal?</h1>
+    <p class="lead">Review overlapping public reports before releasing a new statistic. The proposed total, the comparison and the decision stay inside the private worksheet.</p>
+    <p class="notice">Offline example · no live agents · fictional data only</p>
+  </section>
+
+  <div class="workspace">
+    <section class="rail" aria-labelledby="sources-title">
+      <h2 id="sources-title">01 / Public evidence</h2>
+      <p class="meta">Separate consent for each publisher. Nothing is requested before you allow it, and there is no prefetch.</p>
+      <div id="source-list"></div>
+      <div class="actions">
+        <button id="import" type="button" disabled>Use verified records in the worksheet</button>
+      </div>
+      <p id="import-status" class="meta" role="status">No records imported yet.</p>
+    </section>
+
+    <section class="worksheet-column" aria-labelledby="worksheet-heading">
+      <h2 id="worksheet-heading">02 / Private worksheet</h2>
+      <p class="meta" id="worksheet-note">The worksheet runs on a separate origin. It receives public records one way and returns nothing, not even a result count or an error detail.</p>
+      <div class="frame-wrap">
+        <iframe id="worksheet" title="Isolated private worksheet: enter the draft total and compare publications"
+          sandbox="allow-scripts allow-same-origin allow-downloads"
+          referrerpolicy="no-referrer"
+          allow="camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'"></iframe>
+      </div>
+      <p class="meta">Fixed frame height with its own scroll region. No frame height or private content is sent to this page.</p>
+    </section>
+  </div>
+
+  <section class="panel" id="assistant" aria-labelledby="assistant-title">
+    <h2 id="assistant-title">Public assistant</h2>
+    <p>Ask about the public catalogues, the declared scope and your consent state. Your messages and this page's public data go to the model provider you choose in the settings below. The private worksheet values are not available to the assistant.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+    <div class="actions">
+      <button id="preset-question" type="button" class="secondary">Which releases cover this census?</button>
+      <button id="preset-all" type="button" class="secondary">Consent to the next publisher</button>
+    </div>
+    <p class="meta">The page-only fallback runs the same public catalogue lookup without a model. Chat is sent to the selected provider when one is configured. Use public information only.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="activity-title">
+    <h2 id="activity-title">Agent activity</h2>
+    <p class="meta">Page-only collection · no model call · no live agents. Only actual requests appear.</p>
+    <ol id="activity" class="activity"><li>No external requests made.</li></ol>
+  </section>
+
+  <section class="panel" aria-labelledby="scope-title">
+    <h2 id="scope-title">Review scope and limits</h2>
+    <dl id="scope-facts" class="scope-facts"></dl>
+    <p class="meta">A scoped review cannot certify anonymity. The five-value rule is illustrative: it does not measure re-identification probability, differential privacy or legal compliance. Two origins can be technically independent while sharing one project author.</p>
+  </section>
+</main>
+<footer>
+  <span>Third Table · North District synthetic exercise</span>
+  <span>A scoped review cannot certify anonymity.</span>
+</footer>
+<script type="module" src="site.js"></script>
+</body>
+</html>
