@@ -1,0 +1,6 @@
+{
+  "id": "clinic",
+  "name": "East District Clinic Archive",
+  "origin": "http://127.0.0.1:8084",
+  "releasePathPrefix": "/releases/"
+}

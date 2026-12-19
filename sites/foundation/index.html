@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>North District Foundation · public register</title>
+<style>
+body{margin:0;background:#fbfbf6;color:#1c2f2c;font:16px/1.6 Georgia,serif}
+header,footer{padding:20px 6vw;border-bottom:1px solid #d8ded6;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-family:system-ui,sans-serif;font-size:14px}
+footer{border-top:1px solid #d8ded6;border-bottom:0;margin-top:40px;color:#52625e}
+main{max-width:820px;margin:0 auto;padding:36px 24px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:400;margin:8px 0 16px}
+h2{font-size:24px;font-weight:400;margin-top:32px}
+code{font-family:ui-monospace,monospace;font-size:13px;background:#eef1ea;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #d8ded6;vertical-align:top}
+th{font-family:system-ui,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#52625e}
+.notice{border-left:3px solid #7c5a2e;background:#f4eddd;padding:10px 14px}
+.meta{font-family:system-ui,sans-serif;font-size:13px;color:#52625e}
+a{color:#0b5f52}
+</style>
+</head>
+<body>
+<header><strong>North District Foundation · public register</strong><span>FICTIONAL PUBLISHER</span></header>
+<main>
+<h1>Public release register</h1>
+<p class="notice">Synthetic publisher created for the Third Table exercise. It does not represent a real school district or foundation.</p>
+<p>This site publishes aggregate enrolment releases for the North District tutoring census. Every release declares its population scope, count unit and provenance. No pupil records are published.</p>
+
+<h2>Declared scope</h2>
+<table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td>Universe</td><td><code>north-2026-tutoring-register-v1</code></td></tr>
+<tr><td>Programme</td><td><code>tutoring</code></td></tr>
+<tr><td>Geography</td><td><code>district-north-v1</code></td></tr>
+<tr><td>Census</td><td><code>2026-10-01</code></td></tr>
+<tr><td>Unit and measure</td><td><code>unique-pupil</code> · <code>enrolled</code></td></tr>
+<tr><td>Deduplication</td><td><code>one-per-census</code></td></tr>
+<tr><td>Partition</td><td><code>grade-at-census-6-7-8-v1</code></td></tr>
+</table>
+<p class="meta">The machine codebook is <a href="codebook.json">codebook.json</a>. The callable catalogue is <a href="catalogue.json">catalogue.json</a>.</p>
+
+<h2>Releases</h2>
+<table>
+<tr><th>ID</th><th>Revision</th><th>Published</th><th>Observation</th><th>Source</th></tr>
+<tr><td>F1</td><td>1</td><td>2026-10-15</td><td>Grades 6 and 7 together: exactly 17 participants</td><td><a href="releases/F1-1.html">F1 revision 1</a></td></tr>
+</table>
+<p>Revision history: F1 r1 is the first public revision. No correction has been published.</p>
+
+<h2>Limits</h2>
+<p>These are small aggregate counts on a fictional register. A matching scope string is a declaration that two publishers describe the same population; it is not proof. Check the definitions before combining releases.</p>
+</main>
+<footer><span>North District Foundation · synthetic exercise</span><span>No real institution is represented.</span></footer>
+</body>
+</html>

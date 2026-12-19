@@ -1,0 +1,28 @@
+{
+  "version": "tt.codebook/1",
+  "catalogueId": "north-tutoring-2026",
+  "publisher": "example",
+  "owner": "Example District Publisher",
+  "fictional": true,
+  "scope": {
+    "universe": "north-2026-tutoring-register-v1",
+    "programme": "tutoring",
+    "geography": "district-north-v1",
+    "census": "2026-10-01",
+    "unit": "unique-pupil",
+    "measure": "enrolled",
+    "dedup": "one-per-census",
+    "partition": "grade-at-census-6-7-8-v1"
+  },
+  "definitions": {
+    "universe": "Describe exactly who is counted, where and when.",
+    "unit": "One unique pupil per census.",
+    "dedup": "Explain how a member is counted once.",
+    "partition": "Each pupil belongs to exactly one grade group."
+  },
+  "protectedCell": "g7",
+  "limitations": [
+    "Replace this example with your own honest limitations.",
+    "A matching scope string is a declaration, not proof of a shared register."
+  ]
+}

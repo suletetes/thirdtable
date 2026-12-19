@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ht28GGsiJ3fezs7xb2iTVgWt3DVuGjcJBnINx+GtjxA='; style-src 'sha256-XPxiz1QJTdVt1Ifuo4FGieMEniHXzKA9cfx+rnQzmEk='; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; child-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Third Table · Private worksheet</title>
+<style>:root {
+  --paper: #f7f7f1;
+  --surface: #ffffff;
+  --ink: #172f30;
+  --secondary: #506563;
+  --line: #d6dfd8;
+  --control-edge: #718784;
+  --action: #06665b;
+  --action-hover: #054f47;
+  --selected: #dff3e7;
+  --hold: #a13e27;
+  --hold-bg: #fceae2;
+  --focus: #1754b3;
+  --display: "Lora", Georgia, serif;
+  --body: "Inter", system-ui, sans-serif;
+  --meta: "DejaVu Sans Mono", ui-monospace, monospace;
+  --radius-control: 8px;
+  --radius-panel: 15px;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 var(--body);
+}
+header, footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 16px max(4vw, 18px);
+  border-bottom: 1px solid var(--line);
+}
+footer { border-top: 1px solid var(--line); border-bottom: 0; margin-top: 32px; color: var(--secondary); font-size: 14px; }
+header strong { font: 25px/1.2 var(--display); letter-spacing: 0.01em; }
+header span, .eyebrow {
+  font-family: var(--meta);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+main { max-width: 1180px; margin: 0 auto; padding: 28px 18px 8px; }
+h1 { font: clamp(32px, 5vw, 52px)/1.1 var(--display); font-weight: 400; margin: 10px 0 12px; }
+h2 { font: clamp(24px, 3vw, 31px)/1.2 var(--display); font-weight: 400; margin: 0 0 12px; }
+h3 { font: 20px/1.3 var(--display); font-weight: 400; margin: 18px 0 10px; }
+p { max-width: 68ch; }
+.notice {
+  border-left: 3px solid var(--action);
+  background: #e9f0e8;
+  padding: 10px 14px;
+  margin: 14px 0;
+}
+.notice.hold { border-left-color: var(--hold); background: var(--hold-bg); }
+.meta { font-family: var(--meta); font-size: 12px; color: var(--secondary); letter-spacing: 0.02em; }
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  padding: 20px;
+  margin: 20px 0;
+  min-width: 0;
+}
+.panel h2 { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.panel h2 .meta { font-weight: 400; }
+label { display: block; margin: 16px 0 6px; font-weight: 600; }
+label span { font-weight: 400; color: var(--secondary); }
+input[type="text"] {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--radius-control);
+  font: inherit;
+  background: var(--surface);
+  color: var(--ink);
+}
+button {
+  font: 600 15px/1.2 var(--body);
+  min-height: 44px;
+  padding: 11px 16px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--action);
+  background: var(--action);
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { background: var(--action-hover); }
+button.secondary { background: transparent; color: var(--action); }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+ol { padding-left: 22px; }
+.evidence-item { margin: 8px 0; }
+.evidence-item span { display: block; }
+.error { color: var(--hold); font-weight: 600; }
+.warn { color: var(--hold); }
+.ok { color: var(--action); }
+.metric { font: clamp(48px, 9vw, 76px)/1 var(--display); margin: 4px 0; font-variant-numeric: lining-nums tabular-nums; }
+.decision-metric p:last-child { margin-top: 4px; color: var(--secondary); }
+.decision-headline { font: clamp(24px, 3.4vw, 34px)/1.25 var(--display); margin: 20px 0 8px; }
+.decision-headline.hold { color: var(--hold); }
+.decision-headline.meets { color: var(--action); }
+.marks-panel { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 6px; }
+.mark-row { margin: 14px 0; }
+.mark-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.mark-head strong { font-weight: 600; }
+.mark-grid {
+  display: grid;
+  grid-template-columns: repeat(41, minmax(0, 1fr));
+  gap: 2px;
+  margin-top: 6px;
+  font-family: var(--meta);
+  font-size: 10px;
+  text-align: center;
+}
+.mark { padding: 2px 0; border-radius: 3px; line-height: 1.4; }
+.mark.on { background: var(--selected); color: var(--ink); font-weight: 700; }
+.mark.off { color: var(--secondary); }
+.table-panel { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 15px; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--secondary); }
+tbody th { font-weight: 600; }
+td.protected { background: var(--selected); font-weight: 700; }
+.witness-panel { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 6px; }
+.scope-line { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 6px; color: var(--secondary); }
+.scope-line p { max-width: 90ch; }
+.conflict { border: 1px solid var(--hold); background: var(--hold-bg); border-radius: var(--radius-control); padding: 14px; margin: 12px 0; }
+.conflict input { margin-bottom: 10px; }
+.conflict button { margin-right: 8px; }
+details { margin-top: 10px; }
+summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+@media (max-width: 780px) {
+  .grid { grid-template-columns: 1fr; }
+  .mark-grid { grid-template-columns: repeat(21, minmax(0, 1fr)); }
+  main { padding: 20px 14px 8px; }
+  .panel { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  .mark.on { forced-color-adjust: none; background: CanvasText; color: Canvas; }
+}
+@media print {
+  body { display: none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <strong>Third Table</strong>
+  <span>Private worksheet · stays on this origin</span>
+</header>
+<main>
+  <section aria-labelledby="worksheet-title">
+    <p class="eyebrow">03 / Private comparison</p>
+    <h1 id="worksheet-title">What would this report reveal?</h1>
+    <p id="scope-summary">North District tutoring census 2026-10-01 · protected cell Grade 7 · every grade bounded 0–40.</p>
+    <p class="notice" id="mode-label">Offline example · no agent calls · fictional data</p>
+    <p class="meta" id="revision-label">Public revision 0 · local revision 0</p>
+    <p class="meta">One-way channel: this worksheet accepts validated public snapshots and never sends messages back to the page around it.</p>
+  </section>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Public evidence</h2>
+      <ol id="evidence-list"><li>Nothing imported.</li></ol>
+      <p id="archive-status" class="meta">Archive not checked in this review.</p>
+      <div class="actions">
+        <button id="archive" type="button">Check archive H1 (fictional fixture)</button>
+      </div>
+      <p class="meta">The archive button exists only in the offline example. In a live review the public page controls consent and evidence refresh.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="draft-title">
+      <h2 id="draft-title">Private draft</h2>
+      <p class="meta">These values never leave this worksheet, never enter a prompt, and are never stored.</p>
+      <label for="total">Exact total in your draft <span>(stays in this worksheet)</span></label>
+      <input id="total" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="34" aria-describedby="total-help total-error">
+      <p id="total-help" class="meta">Whole number 0–120. Synthetic exercise only.</p>
+      <p id="total-error" class="error" role="alert" hidden></p>
+      <label for="minimum">Minimum possible values <span>(illustrative example rule 2–41)</span></label>
+      <input id="minimum" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="5" aria-describedby="minimum-error">
+      <p id="minimum-error" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="compare" type="button">Compare publications</button>
+      </div>
+      <p class="meta">The five-value rule is illustrative only. It is not a privacy guarantee.</p>
+    </section>
+  </div>
+
+  <section class="panel" id="result-section" aria-labelledby="result-title" hidden>
+    <h2 id="result-title">Private comparison</h2>
+    <p class="eyebrow" id="decision-scope"></p>
+    <div id="decision" aria-live="polite"></div>
+    <div id="result"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="history-title">
+    <h2 id="history-title">History and superseded results</h2>
+    <p class="meta">Read-only. Superseded results are never actionable.</p>
+    <ol id="history"><li>No evidence revisions.</li></ol>
+  </section>
+
+  <section class="panel" aria-labelledby="note-title">
+    <h2 id="note-title">Review method note</h2>
+    <p>The note is a fixed method description. It contains no case decision, source list, target or private value, and it is not a decision receipt.</p>
+    <div class="actions">
+      <button id="download" type="button">Download method note</button>
+      <button id="reset" type="button" class="secondary">Reset worksheet</button>
+    </div>
+    <p class="meta">Reset clears the draft, evidence, archive and history. Nothing is saved in browser storage, so a reload starts fresh.</p>
+  </section>
+
+  <noscript><p class="notice hold">This worksheet requires JavaScript to compute. No data is sent anywhere.</p></noscript>
+</main>
+<footer>
+  <span>Third Table · North District synthetic exercise</span>
+  <span>A scoped review cannot certify anonymity.</span>
+</footer>
+<script>// ---- shared/release-contract.mjs ----
+// Third Table · portable public record contract (release protocol v1)
+// Single source of truth: imported by the review console, inlined into the
+// private worksheet bundle by tools/build-worksheet.mjs, and exercised by
+// tests/contract.test.mjs. No dependencies, no network, no DOM.
+
+class ContractError extends Error {
+  constructor(message, field = null) {
+    super(message);
+    this.name = 'ContractError';
+    this.field = field;
+  }
+}
+
+const LIMITS = Object.freeze({
+  maxCatalogueRecords: 24,
+  maxCatalogueBytes: 65536,
+  maxFixtureBytes: 16384,
+  maxConstraints: 24,
+  maxScopeLength: 64,
+  maxIdLength: 40,
+  maxConfiguredOrigins: 8,
+  maxOrigins: 8,
+});
+
+const RELEASE_VERSION = 'tt.release/1';
+const CATALOGUE_VERSION = 'tt.catalogue/1';
+const IMPORT_PROTOCOL = 'tt.import/1';
+const CONTROL_PROTOCOL = 'tt.control/1';
+
+const SCOPE_FIELDS = Object.freeze([
+  'universe', 'programme', 'geography', 'census',
+  'unit', 'measure', 'dedup', 'partition',
+]);
+
+const GROUP_BITS = Object.freeze({ g6: 1, g7: 2, g8: 4 });
+const GROUPS = Object.freeze(['g6', 'g7', 'g8']);
+const KINDS = Object.freeze(['exact', 'interval', 'at-least', 'at-most']);
+
+const RELEASE_KEYS = Object.freeze([
+  'version', 'publisher', 'id', 'revision', 'published', 'source',
+  'scope', 'groups', 'kind', 'lower', 'upper',
+]);
+const CATALOGUE_KEYS = Object.freeze(['version', 'publisher', 'records']);
+const ID_PATTERN = /^[A-Za-z0-9_-]{1,40}$/;
+const CODEBOOK_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$/;
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+// ---------------------------------------------------------------------------
+// Strict JSON: rejects duplicate keys, trailing content, invalid numbers and
+// oversized payloads before anything is trusted. Never uses eval.
+// ---------------------------------------------------------------------------
+
+function parseStrictJson(text, maxBytes = LIMITS.maxCatalogueBytes) {
+  if (typeof text !== 'string') throw new ContractError('JSON input must be text');
+  const bytes = new TextEncoder().encode(text).length;
+  if (bytes > maxBytes) throw new ContractError(`JSON input is ${bytes} bytes; the limit is ${maxBytes}`);
+  let i = 0;
+  const fail = (message) => { throw new ContractError(`${message} (offset ${i})`); };
+  const skip = () => {
+    while (i < text.length) {
+      const c = text.charCodeAt(i);
+      if (c === 32 || c === 9 || c === 10 || c === 13) i++; else break;
+    }
+  };
+  function str() {
+    i++;
+    let out = '';
+    for (;;) {
+      if (i >= text.length) fail('Unterminated string');
+      const c = text.charCodeAt(i);
+      if (c === 34) { i++; return out; }
+      if (c < 0x20) fail('Raw control character in string');
+      if (c === 92) {
+        i++;
+        const e = text[i];
+        const simple = { '"': '"', '\\': '\\', '/': '/', b: '\b', f: '\f', n: '\n', r: '\r', t: '\t' };
+        if (e === 'u') {
+          const hex = text.slice(i + 1, i + 5);
+          if (!/^[0-9a-fA-F]{4}$/.test(hex)) fail('Invalid unicode escape');
+          out += String.fromCharCode(parseInt(hex, 16));
+          i += 5;
+          continue;
+        }
+        if (!(e in simple)) fail('Invalid escape');
+        out += simple[e];
+        i++;
+        continue;
+      }
+      out += text[i];
+      i++;
+    }
+  }
+  function num() {
+    const m = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(text.slice(i));
+    if (!m) fail('Invalid number');
+    i += m[0].length;
+    const n = Number(m[0]);
+    if (!Number.isFinite(n)) fail('Number is not finite');
+    return n;
+  }
+  function value(depth) {
+    if (depth > 32) fail('Nesting is too deep');
+    skip();
+    const c = text[i];
+    if (c === '{') {
+      i++;
+      const obj = {};
+      const seen = new Set();
+      skip();
+      if (text[i] === '}') { i++; return obj; }
+      for (;;) {
+        skip();
+        if (text[i] !== '"') fail('Expected a string key');
+        const key = str();
+        if (seen.has(key)) fail(`Duplicate key ${JSON.stringify(key)}`);
+        seen.add(key);
+        skip();
+        if (text[i] !== ':') fail('Expected a colon');
+        i++;
+        const v = value(depth + 1);
+        Object.defineProperty(obj, key, { value: v, enumerable: true, configurable: true, writable: true });
+        skip();
+        if (text[i] === ',') { i++; continue; }
+        if (text[i] === '}') { i++; return obj; }
+        fail('Expected a comma or closing brace');
+      }
+    }
+    if (c === '[') {
+      i++;
+      const arr = [];
+      skip();
+      if (text[i] === ']') { i++; return arr; }
+      for (;;) {
+        arr.push(value(depth + 1));
+        skip();
+        if (text[i] === ',') { i++; continue; }
+        if (text[i] === ']') { i++; return arr; }
+        fail('Expected a comma or closing bracket');
+      }
+    }
+    if (c === '"') return str();
+    if (c === '-' || (c >= '0' && c <= '9')) return num();
+    if (text.startsWith('true', i)) { i += 4; return true; }
+    if (text.startsWith('false', i)) { i += 5; return false; }
+    if (text.startsWith('null', i)) { i += 4; return null; }
+    fail('Unexpected token');
+  }
+  const result = value(0);
+  skip();
+  if (i !== text.length) fail('Trailing content after JSON value');
+  return result;
+}
+
+// Read a response body with a hard byte cap, aborting while streaming.
+async function readBoundedBody(response, maxBytes = LIMITS.maxCatalogueBytes) {
+  if (!response || !response.body || typeof response.body.getReader !== 'function') {
+    const text = await response.text();
+    if (new TextEncoder().encode(text).length > maxBytes) throw new ContractError('Response exceeds the byte limit');
+    return text;
+  }
+  const reader = response.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw new ContractError(`Response exceeds ${maxBytes} bytes`);
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock?.();
+  }
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { merged.set(chunk, offset); offset += chunk.byteLength; }
+  return new TextDecoder('utf-8', { fatal: true }).decode(merged);
+}
+
+// ---------------------------------------------------------------------------
+// Structural and semantic validation
+// ---------------------------------------------------------------------------
+
+function assertObject(value, label) {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    throw new ContractError(`${label} must be an object`, label);
+  }
+  return value;
+}
+
+function assertExactKeys(value, keys, label) {
+  assertObject(value, label);
+  const actual = Object.keys(value);
+  const missing = keys.filter((k) => !actual.includes(k));
+  const extra = actual.filter((k) => !keys.includes(k));
+  if (missing.length || extra.length) {
+    const parts = [];
+    if (missing.length) parts.push(`missing ${missing.join(', ')}`);
+    if (extra.length) parts.push(`unexpected ${extra.join(', ')}`);
+    throw new ContractError(`${label}: ${parts.join('; ')}`, label);
+  }
+  return value;
+}
+
+function isCalendarDate(value) {
+  if (typeof value !== 'string' || !DATE_PATTERN.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function todayIso(now = new Date()) {
+  return new Date(now).toISOString().slice(0, 10);
+}
+
+function validateScope(scope, label = 'scope') {
+  assertExactKeys(scope, SCOPE_FIELDS, label);
+  for (const field of SCOPE_FIELDS) {
+    const value = scope[field];
+    if (field === 'census') {
+      if (!isCalendarDate(value)) throw new ContractError(`${label}.census must be an ISO calendar date`, `${label}.census`);
+    } else if (typeof value !== 'string' || !CODEBOOK_PATTERN.test(value)) {
+      throw new ContractError(`${label}.${field} must be an exact codebook string of 1-64 characters`, `${label}.${field}`);
+    }
+  }
+  return scope;
+}
+
+function validateGroups(groups, label = 'groups') {
+  if (!Array.isArray(groups) || groups.length < 1 || groups.length > 3) {
+    throw new ContractError(`${label} must list one to three grade groups`, label);
+  }
+  const seen = new Set();
+  for (const group of groups) {
+    if (typeof group !== 'string' || !(group in GROUP_BITS)) throw new ContractError(`${label} contains an unknown group`, label);
+    if (seen.has(group)) throw new ContractError(`${label} repeats ${group}`, label);
+    seen.add(group);
+  }
+  return groups;
+}
+
+function maskOf(groups) {
+  validateGroups(groups);
+  return groups.reduce((mask, group) => mask + GROUP_BITS[group], 0);
+}
+
+function groupCount(groups) {
+  return validateGroups(groups).length;
+}
+
+function describeGroups(groups) {
+  validateGroups(groups);
+  const names = { g6: 'Grade 6', g7: 'Grade 7', g8: 'Grade 8' };
+  const labels = groups.map((g) => names[g]);
+  if (labels.length === 1) return labels[0];
+  return `${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}`;
+}
+
+function validateInteger(value, min, max, label) {
+  if (!Number.isSafeInteger(value) || value < min || value > max) {
+    throw new ContractError(`${label} must be a whole number from ${min} to ${max}`, label);
+  }
+  return value;
+}
+
+// config: { id, origin, releasePathPrefix }
+function validateRelease(record, config, { today = todayIso() } = {}) {
+  assertExactKeys(record, RELEASE_KEYS, 'release');
+  if (!config || typeof config !== 'object' || !config.id || !config.origin) {
+    throw new ContractError('A publisher configuration is required', 'publisher');
+  }
+  if (record.version !== RELEASE_VERSION) throw new ContractError(`release.version must be ${RELEASE_VERSION}`, 'version');
+  if (typeof record.publisher !== 'string' || !ID_PATTERN.test(record.publisher)) throw new ContractError('release.publisher is invalid', 'publisher');
+  if (record.publisher !== config.id) throw new ContractError(`release.publisher ${record.publisher} is not bound to this origin`, 'publisher');
+  if (typeof record.id !== 'string' || !ID_PATTERN.test(record.id)) throw new ContractError('release.id is invalid', 'id');
+  validateInteger(record.revision, 1, Number.MAX_SAFE_INTEGER, 'revision');
+  validateScope(record.scope);
+  validateGroups(record.groups);
+  const count = record.groups.length;
+  if (!KINDS.includes(record.kind)) throw new ContractError('release.kind is unsupported', 'kind');
+  validateInteger(record.lower, 0, 40 * count, 'lower');
+  validateInteger(record.upper, 0, 40 * count, 'upper');
+  if (record.lower > record.upper) throw new ContractError('release.lower exceeds release.upper', 'lower');
+  if (record.kind === 'exact' && record.lower !== record.upper) throw new ContractError('An exact release requires lower === upper', 'upper');
+  if (record.kind === 'at-least' && record.upper !== 40 * count) throw new ContractError('An at-least release requires the full group maximum as upper', 'upper');
+  if (record.kind === 'at-most' && record.lower !== 0) throw new ContractError('An at-most release requires zero as lower', 'lower');
+  if (!isCalendarDate(record.published)) throw new ContractError('release.published must be an ISO calendar date', 'published');
+  if (!isCalendarDate(record.scope.census)) throw new ContractError('release.scope.census must be an ISO calendar date', 'scope.census');
+  if (record.published < record.scope.census) throw new ContractError('release.published precedes the census date', 'published');
+  if (today && record.published > today) throw new ContractError('A future release cannot count as public evidence', 'published');
+
+  let url;
+  try { url = new URL(record.source); } catch { throw new ContractError('release.source must be an absolute URL', 'source'); }
+  if (!/^https?:$/.test(url.protocol)) throw new ContractError('release.source must use http(s)', 'source');
+  if (url.username || url.password || url.search || url.hash) throw new ContractError('release.source must not contain credentials, a query or a fragment', 'source');
+  if (url.origin !== config.origin) throw new ContractError('release.source does not match the configured publisher origin', 'source');
+  const prefix = config.releasePathPrefix || '/releases/';
+  if (!url.pathname.startsWith(prefix)) throw new ContractError(`release.source must be under ${prefix}`, 'source');
+  return record;
+}
+
+function validateCatalogue(catalogue, configs, options = {}) {
+  assertExactKeys(catalogue, CATALOGUE_KEYS, 'catalogue');
+  if (catalogue.version !== CATALOGUE_VERSION) throw new ContractError(`catalogue.version must be ${CATALOGUE_VERSION}`, 'version');
+  if (typeof catalogue.publisher !== 'string' || !ID_PATTERN.test(catalogue.publisher)) throw new ContractError('catalogue.publisher is invalid', 'publisher');
+  const config = configs instanceof Map ? configs.get(catalogue.publisher) : configs?.[catalogue.publisher];
+  if (!config) throw new ContractError(`No configured origin for publisher ${catalogue.publisher}`, 'publisher');
+  if (!Array.isArray(catalogue.records)) throw new ContractError('catalogue.records must be an array', 'records');
+  if (catalogue.records.length > LIMITS.maxCatalogueRecords) throw new ContractError(`catalogue.records exceeds ${LIMITS.maxCatalogueRecords} entries`, 'records');
+  catalogue.records.forEach((record) => validateRelease(record, config, options));
+  return catalogue;
+}
+
+// ---------------------------------------------------------------------------
+// Scope matching: compatible, explained exclusion, or blocker
+// ---------------------------------------------------------------------------
+
+// Fields whose difference is a known, explainable exclusion versus a blocker
+// (missing / unknown version / ambiguous definition / unresolved overlap).
+const INCOMPATIBLE_FIELDS = new Set(['unit', 'measure', 'census', 'geography', 'programme']);
+const BLOCKED_FIELDS = new Set(['universe', 'partition', 'dedup']);
+
+function compareScope(recordScope, reviewScope) {
+  validateScope(recordScope, 'record.scope');
+  validateScope(reviewScope, 'review.scope');
+  const mismatches = [];
+  for (const field of SCOPE_FIELDS) {
+    const expected = reviewScope[field];
+    const actual = recordScope[field];
+    if (!actual) {
+      mismatches.push({ field, expected, actual: null, class: 'blocked', reason: `The release does not declare ${field}.` });
+      continue;
+    }
+    if (actual === expected) continue;
+    if (INCOMPATIBLE_FIELDS.has(field)) {
+      mismatches.push({ field, expected, actual, class: 'incompatible', reason: `Different declared ${field}: ${actual} is not ${expected}.` });
+    } else if (BLOCKED_FIELDS.has(field)) {
+      mismatches.push({ field, expected, actual, class: 'blocked', reason: `Unverified ${field} version or definition: ${actual} is not ${expected}.` });
+    } else {
+      mismatches.push({ field, expected, actual, class: 'blocked', reason: `Ambiguous difference in ${field}.` });
+    }
+  }
+  const status = mismatches.some((m) => m.class === 'blocked')
+    ? 'blocked'
+    : mismatches.length ? 'incompatible' : 'compatible';
+  return { status, mismatches };
+}
+
+function observationKey(origin, record) {
+  return `${origin}|${record.publisher}|${record.id}|${record.revision}`;
+}
+
+function canonicalRecord(record) {
+  return JSON.stringify(record);
+}
+
+function recordRow(record) {
+  return { mask: maskOf(record.groups), lo: record.lower, hi: record.upper };
+}
+
+// ---- worksheet/core.mjs ----
+// Third Table · exact bounded integer solver and private review policy.
+// The solver is the specification's kernel: bit 1 = Grade 6, bit 2 = Grade 7,
+// bit 4 = Grade 8, each 0..cap, and every accepted row is an inclusive bound on
+// the sum of its selected grades. The policy never reuses the private exact
+// total as an observation in an alternative scenario.
+
+const MAX_GRADE = 40;
+const MAX_TOTAL = 120;
+const MAX_ROWS = 25;
+const MIN_RULE = 2;
+const MAX_RULE = 41;
+const RULE_VERSION = 'thirdtable.rule/1';
+
+const STATUS = Object.freeze({
+  CONFLICT: 'Conflicting evidence',
+  DRAFT: 'Check draft',
+  PRIOR: 'Already exposed under this rule',
+  HOLD: 'Hold this draft',
+  GOAL: 'Insufficient for the reporting goal',
+  MEETS: 'Meets this example rule for the reviewed sources',
+});
+
+const METHOD_NOTE_FILENAME = 'third-table-method.txt';
+const METHOD_NOTE = [
+  'Third Table · Review method',
+  `Version 1.0 · Rule ${RULE_VERSION}`,
+  '',
+  'Third Table uses declared population definitions and bounded integer counts to compare possible releases.',
+  'A reviewer must establish comparable sources, examine omitted publications and approve any real release separately.',
+  'This method note contains no case decision and provides no privacy certification.',
+  '',
+  'Limitations: the five-value example rule is an illustrative policy, not a measure of re-identification risk,',
+  'differential privacy or legal compliance. A scoped review cannot account for information outside the reviewed sources.',
+  '',
+].join('\n');
+
+class ReviewError extends Error {
+  constructor(message, field = null) {
+    super(message);
+    this.name = 'ReviewError';
+    this.field = field;
+  }
+}
+
+const row = (mask, lo, hi = lo) => ({ mask, lo, hi });
+
+function validateRows(rows, cap, maxRows = MAX_ROWS) {
+  if (!Array.isArray(rows) || rows.length > maxRows) throw new ReviewError(`At most ${maxRows} constraints are supported.`, 'rows');
+  if (!Number.isInteger(cap) || cap < 0 || cap > MAX_GRADE) throw new ReviewError(`The grade bound must be a whole number from 0 to ${MAX_GRADE}.`, 'cap');
+  for (const r of rows) {
+    if (!r || Object.keys(r).sort().join() !== 'hi,lo,mask') throw new ReviewError('A constraint has unexpected fields.', 'rows');
+    if (![r.mask, r.lo, r.hi].every(Number.isSafeInteger)) throw new ReviewError('A constraint must use whole numbers.', 'rows');
+    if (r.mask < 1 || r.mask > 7) throw new ReviewError('A constraint selects an unknown grade group.', 'rows');
+    if (r.lo < 0 || r.lo > r.hi || r.hi > 3 * cap) throw new ReviewError('A constraint bound is outside the public domain.', 'rows');
+  }
+  return rows;
+}
+
+// Exact projection of the protected Grade 7 value over all feasible triples.
+// Returns distinct protected values, one witness per value, and the number of
+// compatible populations (triples) for the caller's own diagnostics.
+function solve(rows, cap = MAX_GRADE) {
+  validateRows(rows, cap);
+  const possible = [];
+  const witnesses = [];
+  let populations = 0;
+  for (let b = 0; b <= cap; b++) {
+    let first = null;
+    for (let a = 0; a <= cap; a++) {
+      let low = 0;
+      let high = cap;
+      for (const { mask, lo, hi } of rows) {
+        const base = (mask & 1 ? a : 0) + (mask & 2 ? b : 0);
+        if (mask & 4) {
+          low = Math.max(low, lo - base);
+          high = Math.min(high, hi - base);
+        } else if (base < lo || base > hi) {
+          high = -1;
+        }
+        if (low > high) break;
+      }
+      if (low <= high) {
+        populations += high - low + 1;
+        first ??= [a, b, low];
+      }
+    }
+    if (first) { possible.push(b); witnesses.push(first); }
+  }
+  return { possible, witnesses, populations };
+}
+
+// Independent exhaustive comparator, kept only for tests and documentation.
+function bruteForce(rows, cap = MAX_GRADE) {
+  validateRows(rows, cap);
+  const seen = new Set();
+  let populations = 0;
+  for (let a = 0; a <= cap; a++) {
+    for (let b = 0; b <= cap; b++) {
+      for (let c = 0; c <= cap; c++) {
+        const sums = [0, a, b, a + b, c, a + c, b + c, a + b + c];
+        if (rows.every((r) => sums[r.mask] >= r.lo && sums[r.mask] <= r.hi)) {
+          populations++;
+          seen.add(b);
+        }
+      }
+    }
+  }
+  return { possible: [...seen].sort((x, y) => x - y), populations };
+}
+
+function compatible(rows, cap = MAX_GRADE) {
+  return solve(rows, cap).populations > 0;
+}
+
+function validateDraft(total, minimum) {
+  if (!Number.isSafeInteger(total) || total < 0 || total > MAX_TOTAL) {
+    throw new ReviewError(`The proposed total must be a whole number from 0 to ${MAX_TOTAL}.`, 'total');
+  }
+  if (!Number.isSafeInteger(minimum) || minimum < MIN_RULE || minimum > MAX_RULE) {
+    throw new ReviewError(`The minimum rule must be a whole number from ${MIN_RULE} to ${MAX_RULE}.`, 'minimum');
+  }
+}
+
+const SCENARIO_ORDER = Object.freeze(['withhold', 'threshold', 'band', 'exact']);
+const SCENARIO_LABEL = Object.freeze({
+  exact: 'Exact total',
+  band: 'Fixed decade band',
+  threshold: 'Threshold statement',
+  withhold: 'Withhold the count',
+});
+
+function scenarioRows(name, total) {
+  const lower = Math.floor(total / 10) * 10;
+  switch (name) {
+    case 'exact': return [row(7, total)];
+    case 'band': return [row(7, lower, Math.min(MAX_TOTAL, lower + 9))];
+    case 'threshold': return [total >= 30 ? row(7, 30, MAX_TOTAL) : row(7, 0, 29)];
+    case 'withhold': return [];
+    default: throw new ReviewError('Unknown scenario.', 'scenario');
+  }
+}
+
+// Full private review with the product's decision precedence.
+// The exact draft is checked only for local compatibility and for its own
+// scenario; no alternative ever observes the exact total.
+function review(rows, total, minimum = 5) {
+  validateRows(rows, MAX_GRADE, LIMITS.maxConstraints);
+  validateDraft(total, minimum);
+
+  const baseline = solve(rows);
+  if (!baseline.possible.length) {
+    return {
+      state: 'CONFLICT', headline: STATUS.CONFLICT, baseline, scenarios: [], preferred: null,
+      baselineAnswers: false,
+      detail: 'The reviewed public constraints contradict one another. This is not evidence of protection or disclosure.',
+      ruleVersion: RULE_VERSION, minimum, testedPredicate: 'Did at least 30 pupils participate?',
+    };
+  }
+
+  const exactSolution = solve([...rows, row(7, total)]);
+  if (!exactSolution.populations) {
+    return {
+      state: 'DRAFT', headline: STATUS.DRAFT, baseline, scenarios: [], preferred: null,
+      baselineAnswers: goalAnswered(rows),
+      detail: `No population is compatible with both the reviewed sources and a total of ${total}. Correct the draft or the sources.`,
+      ruleVersion: RULE_VERSION, minimum, testedPredicate: 'Did at least 30 pupils participate?',
+    };
+  }
+
+  const baselineAnswers = goalAnswered(rows);
+  const scenarios = SCENARIO_ORDER.map((name) => {
+    const extra = scenarioRows(name, total);
+    const facts = [...rows, ...extra];
+    const result = solve(facts);
+    const yes = solve([...facts, row(7, 30, MAX_TOTAL)]).populations > 0;
+    const no = solve([...facts, row(7, 0, 29)]).populations > 0;
+    if (!result.possible.length) throw new ReviewError(`Contradictory candidate: ${name}`, 'scenario');
+    const answers = yes !== no;
+    let status;
+    if (baseline.possible.length < minimum) status = 'PRIOR';
+    else if (result.possible.length < minimum) status = 'HOLD';
+    else if (!answers) status = 'GOAL';
+    else status = 'MEETS';
+    return {
+      name,
+      label: SCENARIO_LABEL[name],
+      constraints: extra,
+      possible: result.possible,
+      witnesses: result.witnesses,
+      populations: result.populations,
+      answers,
+      exactDisclosure: result.possible.length === 1,
+      lost: baseline.possible.length - result.possible.length,
+      status,
+      statusText: status === 'PRIOR' ? STATUS.PRIOR
+        : status === 'HOLD' ? STATUS.HOLD
+          : status === 'GOAL' ? STATUS.GOAL
+            : STATUS.MEETS,
+    };
+  });
+
+  const exact = scenarios.find((s) => s.name === 'exact');
+  const preferred = scenarios
+    .filter((s) => s.status === 'MEETS')
+    .sort((a, b) => b.possible.length - a.possible.length || SCENARIO_ORDER.indexOf(a.name) - SCENARIO_ORDER.indexOf(b.name))[0]?.name ?? null;
+
+  let state;
+  let headline;
+  let detail;
+  if (baseline.possible.length < minimum) {
+    state = 'PRIOR';
+    headline = STATUS.PRIOR;
+    detail = `The reviewed sources already leave only ${baseline.possible.length} possible Grade 7 values. Withholding a new count cannot repair prior exposure.`;
+    if (exact.possible.length < baseline.possible.length) {
+      detail += ` The exact draft would reduce it further, to ${exact.possible.length}.`;
+    }
+  } else if (exact.possible.length < minimum) {
+    state = 'HOLD';
+    headline = exact.possible.length === 1 ? 'This would reveal one exact count.' : STATUS.HOLD;
+    detail = exact.possible.length === 1
+      ? 'A single Grade 7 value remains possible once this exact total is public.'
+      : `Only ${exact.possible.length} Grade 7 values remain possible; the example rule requires ${minimum}.`;
+  } else {
+    state = exact.answers ? 'MEETS' : 'GOAL';
+    headline = exact.statusText;
+    detail = exact.answers
+      ? 'The exact draft answers the reporting question without falling below the example rule.'
+      : 'The exact draft stays above the example rule but does not answer the reporting question.';
+  }
+
+  return {
+    state, headline, detail, baseline, baselineAnswers, exact, scenarios, preferred,
+    ruleVersion: RULE_VERSION, minimum,
+    testedPredicate: 'Did at least 30 pupils participate?',
+  };
+}
+
+function answersGoal(rows) {
+  return goalAnswered(rows);
+}
+
+function goalAnswered(rows) {
+  const yes = solve([...rows, row(7, 30, MAX_TOTAL)]).populations > 0;
+  const no = solve([...rows, row(7, 0, 29)]).populations > 0;
+  return yes !== no;
+}
+
+// The pair of example populations shown side by side: first and last
+// compatible witnesses. A singleton shows one; a contradiction shows none.
+function examplePopulations(result) {
+  if (!result || !result.witnesses || !result.witnesses.length) return [];
+  const first = result.witnesses[0];
+  const last = result.witnesses.at(-1);
+  return first === last ? [first] : [first, last];
+}
+
+// Explain why one witness satisfies every reviewed constraint.
+function explainWitness(witness, constraints) {
+  const [a, b, c] = witness;
+  const sums = [0, a, b, a + b, c, a + c, b + c, a + b + c];
+  return constraints.map((r) => ({
+    mask: r.mask,
+    sum: sums[r.mask],
+    lo: r.lo,
+    hi: r.hi,
+    ok: sums[r.mask] >= r.lo && sums[r.mask] <= r.hi,
+  }));
+}
+
+// Grade 6 and 8 follow from the sum rows for a given protected value only when
+// the rows pin them; the witness is the authoritative compatible example.
+function witnessLabel(witness) {
+  return witness.map((v, i) => `Grade ${i + 6}: ${v}`).join(' · ');
+}
+
+// ---- worksheet/state.mjs ----
+// Third Table · public evidence revision state for the private worksheet.
+// The worksheet owns the authoritative revision. It accepts only complete,
+// strictly validated, monotonically newer public snapshots. Accepted public
+// facts are cumulative: a later snapshot, a source removal or a failed refresh
+// can never erase knowledge that was already public. Only a reset clears it.
+// This module never contacts the network and never messages the parent.
+
+const PROVENANCE_KEYS = Object.freeze(['origin', 'releasePathPrefix', 'retrievedAt', 'sourceId', 'archive']);
+const SOURCE_ID = /^[A-Za-z0-9_-]{1,40}$/;
+
+function createReviewState() {
+  return {
+    revision: 0,
+    local: 0,
+    records: [],
+    archiveKnown: false,
+    incomplete: true,
+    incompleteReason: 'No public snapshot has been imported.',
+    lastSnapshotComplete: false,
+    conflicts: [],
+    history: [],
+    adjudications: [],
+    decision: null,
+    superseded: [],
+    resetCount: 0,
+  };
+}
+
+function provenanceError(provenance) {
+  if (!provenance || typeof provenance !== 'object' || Array.isArray(provenance)) return 'provenance must be an object';
+  const keys = Object.keys(provenance);
+  const extra = keys.filter((k) => !PROVENANCE_KEYS.includes(k));
+  const missing = PROVENANCE_KEYS.filter((k) => !keys.includes(k));
+  if (missing.length || extra.length) return `provenance must contain exactly ${PROVENANCE_KEYS.join(', ')}`;
+  let origin;
+  try { origin = new URL(provenance.origin).origin; } catch { return 'provenance.origin must be an origin'; }
+  if (origin !== provenance.origin) return 'provenance.origin must be a bare origin';
+  if (typeof provenance.releasePathPrefix !== 'string' || !/^\/[A-Za-z0-9._/-]*$/.test(provenance.releasePathPrefix)) return 'provenance.releasePathPrefix is invalid';
+  if (typeof provenance.retrievedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(provenance.retrievedAt)) return 'provenance.retrievedAt must be an ISO instant';
+  if (typeof provenance.sourceId !== 'string' || !SOURCE_ID.test(provenance.sourceId)) return 'provenance.sourceId is invalid';
+  if (typeof provenance.archive !== 'boolean') return 'provenance.archive must be boolean';
+  return null;
+}
+
+function sameFacts(a, b) {
+  const strip = (r) => { const { revision, ...rest } = r; return JSON.stringify(rest); };
+  return strip(a) === strip(b);
+}
+
+// Apply a validated public snapshot. Returns {accepted, reason?, added, deduped,
+// conflicts, incomplete}. The caller renders only from the returned state.
+function applyImport(state, snapshot) {
+  if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) return { accepted: false, reason: 'Snapshot must be an object' };
+  if (snapshot.protocol !== IMPORT_PROTOCOL) return { accepted: false, reason: 'Unknown snapshot protocol' };
+  const keys = Object.keys(snapshot);
+  const expected = ['protocol', 'revision', 'scope', 'complete', 'archiveKnown', 'records'];
+  if (keys.length !== expected.length || expected.some((k) => !keys.includes(k))) return { accepted: false, reason: `Snapshot must contain exactly ${expected.join(', ')}` };
+  if (!Number.isSafeInteger(snapshot.revision) || snapshot.revision < 1) return { accepted: false, reason: 'Snapshot revision must be a positive whole number' };
+  if (snapshot.revision <= state.revision) return { accepted: false, reason: `Stale or repeated snapshot: revision ${snapshot.revision} is not newer than ${state.revision}` };
+  if (typeof snapshot.complete !== 'boolean') return { accepted: false, reason: 'Snapshot complete flag must be boolean' };
+  if (typeof snapshot.archiveKnown !== 'boolean') return { accepted: false, reason: 'Snapshot archiveKnown flag must be boolean' };
+  let scope;
+  try { scope = validateScope(snapshot.scope, 'snapshot.scope'); } catch (error) { return { accepted: false, reason: error.message }; }
+  if (!Array.isArray(snapshot.records) || snapshot.records.length > LIMITS.maxConstraints) return { accepted: false, reason: `Snapshot records must be an array of at most ${LIMITS.maxConstraints}` };
+
+  const validated = [];
+  for (const item of snapshot.records) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) return { accepted: false, reason: 'Each record entry must be an object' };
+    if (Object.keys(item).length !== 2 || !('record' in item) || !('provenance' in item)) return { accepted: false, reason: 'Each record entry must contain exactly record and provenance' };
+    const problem = provenanceError(item.provenance);
+    if (problem) return { accepted: false, reason: problem };
+    let record;
+    try {
+      record = validateRelease(item.record, {
+        id: item.record.publisher,
+        origin: item.provenance.origin,
+        releasePathPrefix: item.provenance.releasePathPrefix,
+      });
+    } catch (error) {
+      return { accepted: false, reason: `Rejected release: ${error.message}` };
+    }
+    const match = compareScope(record.scope, scope);
+    if (match.status !== 'compatible') {
+      return { accepted: false, reason: `Release ${record.id} is not compatible with the review scope (${match.status})` };
+    }
+    validated.push({ record, provenance: { ...item.provenance } });
+  }
+
+  const existing = new Map(state.records.map((entry) => [entry.key, entry]));
+  const knownKeys = new Set(existing.keys());
+  const incomingKeys = new Set();
+  let added = 0;
+  let deduped = 0;
+  const newConflicts = [];
+
+  for (const { record, provenance } of validated) {
+    const key = observationKey(provenance.origin, record);
+    incomingKeys.add(key);
+    const prior = existing.get(key);
+    if (prior) {
+      if (canonicalRecord(prior.record) === canonicalRecord(record)) {
+        deduped++;
+        continue;
+      }
+      if (!state.conflicts.some((c) => c.key === key)) {
+        newConflicts.push(Object.freeze({ key, sameKey: true, reason: 'The same observation identity now carries different facts. Halt until the reviewer adjudicates.', existing: prior.record, incoming: record }));
+      }
+      continue;
+    }
+    // A different revision of the same release: retain both versions; a changed
+    // fact set is a provenance conflict, an identical one is a deduplication.
+    const sameRelease = state.records.filter((entry) => entry.record.publisher === record.publisher && entry.record.id === record.id);
+    const entry = Object.freeze({
+      key,
+      record: Object.freeze({ ...record }),
+      provenance: Object.freeze({ ...provenance }),
+    });
+    existing.set(key, entry);
+    state.records.push(entry);
+    added++;
+    if (sameRelease.some((old) => !sameFacts(old.record, record))) {
+      newConflicts.push(Object.freeze({ key, sameKey: false, reason: `Revision ${record.revision} of ${record.id} changes previously published facts. Halt until the reviewer adjudicates.`, existing: sameRelease.at(-1).record, incoming: record }));
+    } else if (sameRelease.length) {
+      deduped++;
+    }
+  }
+
+  state.conflicts.push(...newConflicts);
+  const incomingArchive = validated.some((v) => v.provenance.archive);
+  if (incomingArchive) state.archiveKnown = true;
+  const missingKnown = [...knownKeys].filter((key) => !incomingKeys.has(key));
+  const archiveMissing = state.archiveKnown && !incomingArchive;
+  const complete = snapshot.complete && missingKnown.length === 0 && !archiveMissing && state.conflicts.length === 0;
+  state.lastSnapshotComplete = snapshot.complete;
+  state.incomplete = !complete;
+  state.incompleteReason = !snapshot.complete
+    ? 'A required source or consent is missing from the newest snapshot.'
+    : archiveMissing
+      ? 'A known archive is missing from the newest snapshot. Prior evidence is retained as historical.'
+      : missingKnown.length
+        ? 'A previously known public record is missing from the newest snapshot. It is retained until an explicit factual review.'
+        : state.conflicts.length
+          ? 'Evidence has an unresolved provenance conflict.'
+          : '';
+  state.revision = snapshot.revision;
+  state.local += 1;
+  state.decision = null;
+  state.history.push(Object.freeze({
+    revision: snapshot.revision,
+    records: validated.length,
+    archiveKnown: state.archiveKnown,
+    complete,
+    reason: state.incompleteReason,
+    at: validated[0]?.provenance.retrievedAt ?? null,
+  }));
+  return { accepted: true, added, deduped, conflicts: newConflicts.length, incomplete: state.incomplete };
+}
+
+// An invalidation from the console clears any pending result before a refresh.
+function applyInvalidate(state, control) {
+  if (!control || typeof control !== 'object' || Array.isArray(control)) return { accepted: false, reason: 'Invalid control message' };
+  const keys = Object.keys(control);
+  const expected = ['protocol', 'type', 'revision', 'reason'];
+  if (keys.length !== expected.length || expected.some((k) => !keys.includes(k))) return { accepted: false, reason: `Control must contain exactly ${expected.join(', ')}` };
+  if (control.protocol !== CONTROL_PROTOCOL || control.type !== 'invalidate') return { accepted: false, reason: 'Unknown control protocol' };
+  if (!Number.isSafeInteger(control.revision) || control.revision < 1) return { accepted: false, reason: 'Control revision must be a positive whole number' };
+  if (control.revision <= state.revision) return { accepted: false, reason: `Stale control: revision ${control.revision} is not newer than ${state.revision}` };
+  if (typeof control.reason !== 'string' || !control.reason || control.reason.length > 200) return { accepted: false, reason: 'Control reason must be 1-200 characters' };
+  state.revision = control.revision;
+  state.incomplete = true;
+  state.incompleteReason = control.reason;
+  state.local += 1;
+  state.decision = null;
+  return { accepted: true };
+}
+
+function beginComputation(state) {
+  state.local += 1;
+  return { publicRevision: state.revision, localRevision: state.local };
+}
+
+function isCurrent(state, token) {
+  return Boolean(token) && token.publicRevision === state.revision && token.localRevision === state.local;
+}
+
+function acceptResult(state, token, result) {
+  if (!isCurrent(state, token)) return { accepted: false, reason: 'A newer revision exists; the stale result was dropped.' };
+  state.decision = Object.freeze({ token: Object.freeze({ ...token }), result: Object.freeze({ ...result }) });
+  return { accepted: true };
+}
+
+function supersedeDecision(state) {
+  if (!state.decision) return false;
+  state.superseded.unshift(Object.freeze({ ...state.decision, supersededAtRevision: state.revision }));
+  state.decision = null;
+  return true;
+}
+
+// Record a factual adjudication. Old knowledge is never silently deleted: the
+// chosen evidence set and reason are both appended to an immutable log.
+function adjudicateConflict(state, key, decision, reason) {
+  const index = state.conflicts.findIndex((c) => c.key === key);
+  if (index < 0) return { accepted: false, reason: 'No such conflict' };
+  if (decision !== 'existing' && decision !== 'incoming') return { accepted: false, reason: 'Decision must be existing or incoming' };
+  if (typeof reason !== 'string' || reason.trim().length < 3 || reason.length > 300) return { accepted: false, reason: 'Record a reason of 3-300 characters' };
+  const conflict = state.conflicts[index];
+  if (decision === 'incoming') {
+    if (conflict.sameKey) {
+      const entryIndex = state.records.findIndex((e) => e.key === key);
+      if (entryIndex >= 0) {
+        state.records[entryIndex] = Object.freeze({ ...state.records[entryIndex], record: Object.freeze({ ...conflict.incoming }) });
+      }
+    } else {
+      state.records = state.records.filter((e) => !(e.record.publisher === conflict.incoming.publisher && e.record.id === conflict.incoming.id && e.key !== key));
+    }
+  } else if (!conflict.sameKey) {
+    state.records = state.records.filter((e) => e.key !== key);
+  }
+  state.conflicts.splice(index, 1);
+  state.adjudications.unshift(Object.freeze({ key, decision, reason, at: new Date().toISOString() }));
+  if (!state.conflicts.length && state.lastSnapshotComplete) {
+    state.incomplete = false;
+    state.incompleteReason = '';
+  }
+  state.local += 1;
+  state.decision = null;
+  return { accepted: true };
+}
+
+function activeRows(state) {
+  return state.records.map((entry) => {
+    const groups = entry.record.groups;
+    const mask = groups.reduce((m, g) => m + ({ g6: 1, g7: 2, g8: 4 }[g] || 0), 0);
+    return { mask, lo: entry.record.lower, hi: entry.record.upper };
+  });
+}
+
+function recordSummary(entry) {
+  const r = entry.record;
+  return `${r.publisher} · ${r.id} · r${r.revision}`;
+}
+
+function resetReviewState(state) {
+  const fresh = createReviewState();
+  fresh.resetCount = (state?.resetCount ?? 0) + 1;
+  return fresh;
+}
+
+// ---- worksheet/app.mjs ----
+// Third Table · private worksheet UI.
+// Runs only inside the isolated worksheet origin. Never contacts the network,
+// never uses storage or cookies, and never sends a message to the parent.
+// It accepts one-way public snapshots from the review console.
+
+const CONSOLE_ORIGINS = Object.freeze(['http://127.0.0.1:8080', 'http://localhost:8080', 'https://suletetes.github.io']);
+const FIXTURE_RETRIEVED_AT = '2026-12-19T09:00:00Z';
+const PUBLISHER_ORIGINS = Object.freeze({
+  foundation: 'http://127.0.0.1:8081',
+  community: 'http://127.0.0.1:8082',
+  archive: 'http://127.0.0.1:8083',
+});
+const EXERCISE_SCOPE = Object.freeze({
+  universe: 'north-2026-tutoring-register-v1',
+  programme: 'tutoring',
+  geography: 'district-north-v1',
+  census: '2026-10-01',
+  unit: 'unique-pupil',
+  measure: 'enrolled',
+  dedup: 'one-per-census',
+  partition: 'grade-at-census-6-7-8-v1',
+});
+const PROTECTED_GRADE = 'Grade 7';
+
+const FIXTURES = Object.freeze([
+  Object.freeze({
+    record: Object.freeze({
+      version: 'tt.release/1', publisher: 'foundation', id: 'F1', revision: 1,
+      published: '2026-10-15', source: 'http://127.0.0.1:8081/releases/F1-1.html',
+      scope: EXERCISE_SCOPE, groups: ['g6', 'g7'], kind: 'exact', lower: 17, upper: 17,
+    }),
+    provenance: Object.freeze({ origin: PUBLISHER_ORIGINS.foundation, releasePathPrefix: '/releases/', retrievedAt: FIXTURE_RETRIEVED_AT, sourceId: 'foundation', archive: false }),
+  }),
+  Object.freeze({
+    record: Object.freeze({
+      version: 'tt.release/1', publisher: 'community', id: 'C1', revision: 1,
+      published: '2026-11-02', source: 'http://127.0.0.1:8082/releases/C1-1.html',
+      scope: EXERCISE_SCOPE, groups: ['g7', 'g8'], kind: 'exact', lower: 19, upper: 19,
+    }),
+    provenance: Object.freeze({ origin: PUBLISHER_ORIGINS.community, releasePathPrefix: '/releases/', retrievedAt: FIXTURE_RETRIEVED_AT, sourceId: 'community', archive: false }),
+  }),
+  Object.freeze({
+    record: Object.freeze({
+      version: 'tt.release/1', publisher: 'archive', id: 'H1', revision: 1,
+      published: '2026-11-20', source: 'http://127.0.0.1:8083/releases/H1-1.html',
+      scope: EXERCISE_SCOPE, groups: ['g6', 'g7', 'g8'], kind: 'at-least', lower: 34, upper: 120,
+    }),
+    provenance: Object.freeze({ origin: PUBLISHER_ORIGINS.archive, releasePathPrefix: '/releases/', retrievedAt: FIXTURE_RETRIEVED_AT, sourceId: 'archive', archive: true }),
+  }),
+]);
+
+const $ = (id) => document.getElementById(id);
+const totalInput = $('total');
+const minimumInput = $('minimum');
+const totalError = $('total-error');
+const minimumError = $('minimum-error');
+
+let state = createReviewState();
+state.mode = 'fixture';
+
+function add(parent, tag, text, className) {
+  const el = document.createElement(tag);
+  if (text !== undefined && text !== null) el.textContent = String(text);
+  if (className) el.className = className;
+  parent.append(el);
+  return el;
+}
+
+function clear(el) { el.replaceChildren(); }
+
+function fixtureSnapshot(includeArchive) {
+  return {
+    protocol: IMPORT_PROTOCOL,
+    revision: includeArchive ? 2 : 1,
+    scope: EXERCISE_SCOPE,
+    complete: true,
+    archiveKnown: includeArchive,
+    records: FIXTURES.filter((f) => includeArchive || !f.provenance.archive).map((f) => ({ record: { ...f.record }, provenance: { ...f.provenance } })),
+  };
+}
+
+function loadFixture(includeArchive = false) {
+  if (state.mode !== 'fixture') {
+    state = resetReviewState(state);
+    state.mode = 'fixture';
+  }
+  if (state.archiveKnown && !includeArchive) return;
+  const snapshot = fixtureSnapshot(includeArchive || state.archiveKnown);
+  applyImport(state, snapshot);
+  renderAll();
+  compare();
+}
+
+function summarize(values) {
+  if (!values.length) return 'No possible value';
+  const parts = [];
+  let start = values[0];
+  let prev = values[0];
+  for (let i = 1; i <= values.length; i++) {
+    const v = values[i];
+    if (v === prev + 1) { prev = v; continue; }
+    parts.push(start === prev ? String(start) : `${start}–${prev}`);
+    if (v !== undefined) { start = v; prev = v; }
+  }
+  return `${parts.join(', ')} (${values.length} ${values.length === 1 ? 'value' : 'values'})`;
+}
+
+function parseWholeNumber(text) {
+  const trimmed = text.trim();
+  if (!/^\d{1,3}$/.test(trimmed)) return null;
+  return Number(trimmed);
+}
+
+function setFieldError(input, errorEl, message) {
+  if (message) {
+    input.setAttribute('aria-invalid', 'true');
+    errorEl.textContent = message;
+    errorEl.hidden = false;
+    input.focus();
+  } else {
+    input.removeAttribute('aria-invalid');
+    errorEl.textContent = '';
+    errorEl.hidden = true;
+  }
+}
+
+function compare() {
+  setFieldError(totalInput, totalError, null);
+  setFieldError(minimumInput, minimumError, null);
+  if (state.incomplete || state.conflicts.length) { renderBlocked(); return; }
+  const total = parseWholeNumber(totalInput.value);
+  if (total === null || total > 120) { setFieldError(totalInput, totalError, 'Enter a whole number from 0 to 120, with no sign, fraction or separator.'); return; }
+  const minimum = parseWholeNumber(minimumInput.value);
+  if (minimum === null || minimum < MIN_RULE || minimum > MAX_RULE) { setFieldError(minimumInput, minimumError, `Enter a whole number from ${MIN_RULE} to ${MAX_RULE}.`); return; }
+  const token = beginComputation(state);
+  let result;
+  try {
+    result = review(activeRows(state), total, minimum);
+  } catch (error) {
+    renderBlocked('Calculation incomplete', error.message);
+    return;
+  }
+  const accepted = acceptResult(state, token, result);
+  if (!accepted.accepted) { renderBlocked('Rechecking evidence', accepted.reason); return; }
+  renderDecision(result);
+  renderHistory();
+}
+
+function renderAll() {
+  renderEvidence();
+  renderBlockedIfNeeded();
+  renderHistory();
+}
+
+function renderBlockedIfNeeded() {
+  if (state.incomplete || state.conflicts.length) renderBlocked();
+}
+
+function renderBlocked(headline = 'Review incomplete', detail = state.incompleteReason) {
+  const section = $('result-section');
+  section.hidden = false;
+  const decision = $('decision');
+  clear(decision);
+  add(decision, 'p', headline, 'decision-headline hold');
+  add(decision, 'p', detail || 'A required source is missing.');
+  add(decision, 'p', 'Remediation: reconnect the source, adjudicate the conflict, or reset the worksheet.', 'meta');
+  if (state.conflicts.length) {
+    const list = add(decision, 'div', null, 'conflict-list');
+    for (const conflict of state.conflicts) {
+      const card = add(list, 'div', null, 'conflict');
+      add(card, 'h3', 'Provenance conflict');
+      add(card, 'p', conflict.reason);
+      add(card, 'p', `Existing: ${describeRecord(conflict.existing)}`, 'meta');
+      add(card, 'p', `Incoming: ${describeRecord(conflict.incoming)}`, 'meta');
+      const reason = document.createElement('input');
+      reason.type = 'text';
+      reason.placeholder = 'Reason for adjudication';
+      reason.setAttribute('aria-label', 'Reason for adjudication');
+      const keepOld = add(card, 'button', 'Keep existing evidence');
+      keepOld.type = 'button';
+      const keepNew = add(card, 'button', 'Accept incoming revision');
+      keepNew.type = 'button';
+      const resolve = (choice) => {
+        const outcome = adjudicateConflict(state, conflict.key, choice, reason.value.trim());
+        if (!outcome.accepted) { add(card, 'p', outcome.reason, 'error'); return; }
+        renderAll();
+        compare();
+      };
+      keepOld.addEventListener('click', () => resolve('existing'));
+      keepNew.addEventListener('click', () => resolve('incoming'));
+      card.append(reason);
+    }
+  }
+  clear($('result'));
+  $('decision-scope').textContent = '';
+}
+
+function describeRecord(r) {
+  const groups = r.groups.map((g) => g.replace('g', 'Grade ')).join(' + ');
+  return `${r.publisher} ${r.id} r${r.revision}: ${groups} = ${r.lower}${r.upper === r.lower ? '' : `–${r.upper}`}`;
+}
+
+function renderEvidence() {
+  const list = $('evidence-list');
+  clear(list);
+  if (!state.records.length) {
+    add(list, 'li', 'Nothing imported.');
+  } else {
+    for (const entry of state.records) {
+      const item = add(list, 'li', null, 'evidence-item');
+      add(item, 'strong', describeRecord(entry.record));
+      add(item, 'span', `${entry.provenance.origin} · retrieved ${entry.provenance.retrievedAt}`, 'meta');
+    }
+  }
+  $('archive-status').textContent = state.archiveKnown
+    ? 'Archive H1 known and retained until reset.'
+    : 'Archive not checked in this review.';
+  $('archive').disabled = state.mode !== 'fixture' || state.archiveKnown;
+  $('mode-label').textContent = state.mode === 'fixture'
+    ? 'Offline example · no agent calls · fictional data'
+    : 'Imported public records · page-only collection · no live agents';
+  $('revision-label').textContent = `Public revision ${state.revision} · local revision ${state.local}`;
+  $('download').disabled = state.incomplete || state.conflicts.length > 0;
+}
+
+function renderDecision(result) {
+  const section = $('result-section');
+  section.hidden = false;
+  const decision = $('decision');
+  const root = $('result');
+  clear(decision);
+  clear(root);
+  $('decision-scope').textContent = `Scope: North District tutoring census ${EXERCISE_SCOPE.census} · protected cell ${PROTECTED_GRADE} · rule ${result.ruleVersion}`;
+
+  const metricWrap = add(decision, 'div', null, 'decision-metric');
+  add(metricWrap, 'p', String(result.baseline.possible.length), 'metric');
+  add(metricWrap, 'p', `Possible ${PROTECTED_GRADE} counts before publication`);
+  const headline = add(decision, 'h3', result.headline, ['decision-headline', result.state === 'PRIOR' || result.state === 'HOLD' ? 'hold' : result.state === 'MEETS' ? 'meets' : 'neutral'].filter(Boolean).join(' '));
+  add(decision, 'p', result.detail);
+
+  if (result.state === 'CONFLICT' || result.state === 'DRAFT') return;
+
+  // Aligned marks: baseline, exact draft and the threshold alternative share
+  // one x-axis. Filled marks mean one distinct possible count; a dash is an
+  // excluded value. The text summary is the accessible alternative.
+  const marks = add(root, 'div', null, 'marks-panel');
+  add(marks, 'h3', 'Possible protected counts, aligned');
+  const rowsToShow = [
+    { label: 'Baseline', values: result.baseline.possible },
+    { label: 'Exact draft', values: result.exact.possible },
+    { label: 'Threshold statement', values: result.scenarios.find((s) => s.name === 'threshold').possible },
+  ];
+  for (const rowData of rowsToShow) {
+    const rowEl = add(marks, 'div', null, 'mark-row');
+    const head = add(rowEl, 'div', null, 'mark-head');
+    add(head, 'strong', rowData.label);
+    add(head, 'span', summarize(rowData.values), 'meta');
+    const grid = add(rowEl, 'div', null, 'mark-grid');
+    grid.setAttribute('aria-hidden', 'true');
+    const set = new Set(rowData.values);
+    for (let v = 0; v <= 40; v++) {
+      const cell = add(grid, 'span', set.has(v) ? '■' : '·', set.has(v) ? 'mark on' : 'mark off');
+      cell.title = String(v);
+    }
+    add(rowEl, 'p', `Axis: Grade 7 count 0–40. Filled square = possible; dot = excluded.`, 'sr-only');
+  }
+  add(marks, 'p', 'Marks show distinct possible values, not probabilities. Holes are real gaps.', 'meta');
+
+  // Alternatives table
+  const tableWrap = add(root, 'div', null, 'table-panel');
+  add(tableWrap, 'h3', 'Alternative wordings');
+  const table = add(tableWrap, 'table');
+  const caption = add(table, 'caption', 'Each alternative is recomputed from public facts only. The private exact total is never an observation in another scenario.');
+  caption.className = 'sr-only';
+  const thead = add(table, 'thead');
+  const headRow = add(thead, 'tr');
+  for (const label of ['Candidate wording', 'Possible counts', 'Answers the question', 'Decision', 'Reason']) add(headRow, 'th', label).scope = 'col';
+  const tbody = add(table, 'tbody');
+  for (const scenario of result.scenarios) {
+    const tr = add(tbody, 'tr');
+    const th = add(tr, 'th', scenario.label);
+    th.scope = 'row';
+    add(tr, 'td', summarize(scenario.possible));
+    add(tr, 'td', scenario.answers ? 'Yes' : 'No');
+    add(tr, 'td', scenario.statusText);
+    add(tr, 'td', `${scenario.lost} possibilities removed${scenario.exactDisclosure ? '; exact disclosure' : ''}.`);
+  }
+  add(tableWrap, 'p', result.preferred
+    ? `Preferred hypothetical format among sufficient options: ${result.scenarios.find((s) => s.name === result.preferred).label}. This is a private comparison, not a publication action.`
+    : 'No positive suggestion. Refer for review.', result.preferred ? 'meta' : 'meta warn');
+
+  // Witness comparison for the selected alternative.
+  const selected = result.scenarios.find((s) => s.name === (result.preferred || 'threshold'));
+  const witnessPanel = add(root, 'div', null, 'witness-panel');
+  add(witnessPanel, 'h3', 'Compatible example populations');
+  if (!selected || !selected.witnesses.length) {
+    add(witnessPanel, 'p', 'No compatible population exists.');
+  } else {
+    const examples = examplePopulations(selected);
+    const wt = add(witnessPanel, 'table');
+    const wthead = add(wt, 'thead');
+    const whr = add(wthead, 'tr');
+    for (const label of ['Grade 6', 'Grade 7', 'Grade 8', 'Total']) {
+      const th = add(whr, 'th', label);
+      th.scope = 'col';
+    }
+    const wtbody = add(wt, 'tbody');
+    for (const witness of examples) {
+      const tr = add(wtbody, 'tr');
+      witness.forEach((value, index) => {
+        const td = add(tr, 'td', value, index === 1 ? 'protected' : null);
+        td.dataset.grade = index + 6;
+      });
+      add(tr, 'td', witness[0] + witness[1] + witness[2]);
+    }
+    add(witnessPanel, 'p', examples.length === 1
+      ? 'Only one population is compatible with the selected wording.'
+      : 'Both rows satisfy every reviewed report. Neither row is the actual register.', 'meta');
+    const details = add(witnessPanel, 'details');
+    add(details, 'summary', 'Why do both fit?');
+    for (const witness of examples) {
+      add(details, 'p', witnessLabel(witness), 'meta');
+      const explained = explainWitness(witness, selected.constraints.length ? [...activeRows(state), ...selected.constraints] : activeRows(state));
+      for (const item of explained) {
+        add(details, 'p', `Grades ${maskLabel(item.mask)}: ${item.sum} within ${item.lo}–${item.hi}`, item.ok ? 'ok' : 'error');
+      }
+    }
+  }
+
+  // Required scope and limitations line.
+  const scopeLine = add(root, 'div', null, 'scope-line');
+  add(scopeLine, 'h3', 'Scope and limitations');
+  add(scopeLine, 'p', `Tested predicate: ${result.testedPredicate}. Protected cell: ${PROTECTED_GRADE}. Census ${EXERCISE_SCOPE.census}. Rule ${result.ruleVersion}, minimum ${result.minimum}. Evidence as of ${state.records.map((r) => r.provenance.retrievedAt).sort().at(-1) ?? 'no records'}.`);
+  add(scopeLine, 'p', `Unreviewed cells: Grade 6 and Grade 8 are not protected by this exercise. Missing optional sources: archive ${state.archiveKnown ? 'known' : 'not checked'}.`);
+  add(scopeLine, 'p', 'A scoped review cannot certify anonymity. The five-value rule is illustrative: it does not measure re-identification probability, differential privacy or legal compliance.');
+}
+
+function maskLabel(mask) {
+  const parts = [];
+  if (mask & 1) parts.push('6');
+  if (mask & 2) parts.push('7');
+  if (mask & 4) parts.push('8');
+  return parts.join('+');
+}
+
+function renderHistory() {
+  const list = $('history');
+  clear(list);
+  const entries = [];
+  for (const adjudication of state.adjudications) entries.push(`Adjudication ${adjudication.decision}: ${adjudication.reason} (${adjudication.key})`);
+  for (const revision of [...state.history].reverse()) entries.push(`Revision ${revision.revision}: ${revision.records} records, archive ${revision.archiveKnown ? 'known' : 'not checked'}, ${revision.complete ? 'complete' : 'incomplete'}${revision.reason ? ` · ${revision.reason}` : ''}`);
+  for (const superseded of state.superseded) entries.push(`Superseded result (public revision ${superseded.token.publicRevision}): ${superseded.result.status || superseded.result.headline || 'decision'}`);
+  if (!entries.length) add(list, 'li', 'No evidence revisions.');
+  else for (const text of entries) add(list, 'li', text);
+}
+
+function resetEverything() {
+  state = resetReviewState(state);
+  state.mode = 'fixture';
+  totalInput.value = '34';
+  minimumInput.value = '5';
+  setFieldError(totalInput, totalError, null);
+  setFieldError(minimumInput, minimumError, null);
+  $('result-section').hidden = true;
+  clear($('result'));
+  clear($('decision'));
+  loadFixture(false);
+}
+
+function markDraftChanged() {
+  if (state.decision) {
+    supersedeDecision(state);
+    state.local += 1;
+    $('result-section').hidden = true;
+    clear($('result'));
+    clear($('decision'));
+    renderHistory();
+  }
+}
+
+// One-way import: validated public snapshots in, nothing out.
+addEventListener('message', (event) => {
+  if (event.source !== window.parent) return;
+  if (!CONSOLE_ORIGINS.includes(event.origin)) return;
+  const data = event.data;
+  if (!data || typeof data !== 'object') return;
+  if (state.mode !== 'live') {
+    state = resetReviewState(state);
+    state.mode = 'live';
+  }
+  if (data.protocol === IMPORT_PROTOCOL) {
+    const outcome = applyImport(state, data);
+    if (!outcome.accepted) { renderBlocked('Snapshot rejected', outcome.reason); return; }
+    renderAll();
+    compare();
+  } else if (data.protocol === CONTROL_PROTOCOL) {
+    const outcome = applyInvalidate(state, data);
+    if (!outcome.accepted) return;
+    renderAll();
+    renderBlocked('Rechecking evidence', state.incompleteReason);
+  }
+});
+
+$('compare').addEventListener('click', compare);
+$('archive').addEventListener('click', () => {
+  if (state.mode !== 'fixture' || state.archiveKnown) return;
+  loadFixture(true);
+});
+$('reset').addEventListener('click', resetEverything);
+$('download').addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob([METHOD_NOTE], { type: 'text/plain' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = METHOD_NOTE_FILENAME;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+for (const input of [totalInput, minimumInput]) {
+  input.addEventListener('input', markDraftChanged);
+}
+addEventListener('pagehide', () => {
+  state = resetReviewState(state);
+  state.mode = 'fixture';
+  totalInput.value = '';
+  minimumInput.value = '';
+  clear($('result'));
+  clear($('decision'));
+});
+addEventListener('pageshow', (event) => {
+  if (event.persisted) resetEverything();
+});
+
+loadFixture(false);
+</script>
+</body>
+</html>

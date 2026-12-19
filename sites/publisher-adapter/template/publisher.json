@@ -1,0 +1,6 @@
+{
+  "id": "example",
+  "name": "Example District Publisher",
+  "origin": "http://127.0.0.1:8085",
+  "releasePathPrefix": "/releases/"
+}

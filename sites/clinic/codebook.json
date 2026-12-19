@@ -1,0 +1,28 @@
+{
+  "version": "tt.codebook/1",
+  "catalogueId": "north-tutoring-2026",
+  "publisher": "clinic",
+  "owner": "East District Clinic Archive",
+  "fictional": true,
+  "scope": {
+    "universe": "north-2026-tutoring-register-v1",
+    "programme": "tutoring",
+    "geography": "district-north-v1",
+    "census": "2026-10-01",
+    "unit": "unique-pupil",
+    "measure": "enrolled",
+    "dedup": "one-per-census",
+    "partition": "grade-at-census-6-7-8-v1"
+  },
+  "definitions": {
+    "universe": "Pupils on the North District tutoring register, census day.",
+    "unit": "One unique pupil per census.",
+    "dedup": "Counted once.",
+    "partition": "One grade group per pupil."
+  },
+  "protectedCell": "g7",
+  "limitations": [
+    "Installed from the Third Table adapter by the core author as an internal exercise; not outside adoption.",
+    "Fictional publisher for the synthetic exercise."
+  ]
+}

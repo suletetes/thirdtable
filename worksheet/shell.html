@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{SCRIPT_HASH}}'; style-src 'sha256-{{STYLE_HASH}}'; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; child-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Third Table · Private worksheet</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header>
+  <strong>Third Table</strong>
+  <span>Private worksheet · stays on this origin</span>
+</header>
+<main>
+  <section aria-labelledby="worksheet-title">
+    <p class="eyebrow">03 / Private comparison</p>
+    <h1 id="worksheet-title">What would this report reveal?</h1>
+    <p id="scope-summary">North District tutoring census 2026-10-01 · protected cell Grade 7 · every grade bounded 0–40.</p>
+    <p class="notice" id="mode-label">Offline example · no agent calls · fictional data</p>
+    <p class="meta" id="revision-label">Public revision 0 · local revision 0</p>
+    <p class="meta">One-way channel: this worksheet accepts validated public snapshots and never sends messages back to the page around it.</p>
+  </section>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Public evidence</h2>
+      <ol id="evidence-list"><li>Nothing imported.</li></ol>
+      <p id="archive-status" class="meta">Archive not checked in this review.</p>
+      <div class="actions">
+        <button id="archive" type="button">Check archive H1 (fictional fixture)</button>
+      </div>
+      <p class="meta">The archive button exists only in the offline example. In a live review the public page controls consent and evidence refresh.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="draft-title">
+      <h2 id="draft-title">Private draft</h2>
+      <p class="meta">These values never leave this worksheet, never enter a prompt, and are never stored.</p>
+      <label for="total">Exact total in your draft <span>(stays in this worksheet)</span></label>
+      <input id="total" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="34" aria-describedby="total-help total-error">
+      <p id="total-help" class="meta">Whole number 0–120. Synthetic exercise only.</p>
+      <p id="total-error" class="error" role="alert" hidden></p>
+      <label for="minimum">Minimum possible values <span>(illustrative example rule 2–41)</span></label>
+      <input id="minimum" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="5" aria-describedby="minimum-error">
+      <p id="minimum-error" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="compare" type="button">Compare publications</button>
+      </div>
+      <p class="meta">The five-value rule is illustrative only. It is not a privacy guarantee.</p>
+    </section>
+  </div>
+
+  <section class="panel" id="result-section" aria-labelledby="result-title" hidden>
+    <h2 id="result-title">Private comparison</h2>
+    <p class="eyebrow" id="decision-scope"></p>
+    <div id="decision" aria-live="polite"></div>
+    <div id="result"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="history-title">
+    <h2 id="history-title">History and superseded results</h2>
+    <p class="meta">Read-only. Superseded results are never actionable.</p>
+    <ol id="history"><li>No evidence revisions.</li></ol>
+  </section>
+
+  <section class="panel" aria-labelledby="note-title">
+    <h2 id="note-title">Review method note</h2>
+    <p>The note is a fixed method description. It contains no case decision, source list, target or private value, and it is not a decision receipt.</p>
+    <div class="actions">
+      <button id="download" type="button">Download method note</button>
+      <button id="reset" type="button" class="secondary">Reset worksheet</button>
+    </div>
+    <p class="meta">Reset clears the draft, evidence, archive and history. Nothing is saved in browser storage, so a reload starts fresh.</p>
+  </section>
+
+  <noscript><p class="notice hold">This worksheet requires JavaScript to compute. No data is sent anywhere.</p></noscript>
+</main>
+<footer>
+  <span>Third Table · North District synthetic exercise</span>
+  <span>A scoped review cannot certify anonymity.</span>
+</footer>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "version": "tt.catalogue/1",
+  "publisher": "foundation",
+  "records": [
+    {
+      "version": "tt.release/1",
+      "publisher": "foundation",
+      "id": "F1",
+      "revision": 1,
+      "published": "2026-10-15",
+      "source": "https://fastly.jsdelivr.net/gh/suletetes/thirdtable@main/deploy/sites/foundation/releases/F1-1.html",
+      "scope": {
+        "universe": "north-2026-tutoring-register-v1",
+        "programme": "tutoring",
+        "geography": "district-north-v1",
+        "census": "2026-10-01",
+        "unit": "unique-pupil",
+        "measure": "enrolled",
+        "dedup": "one-per-census",
+        "partition": "grade-at-census-6-7-8-v1"
+      },
+      "groups": ["g6", "g7"],
+      "kind": "exact",
+      "lower": 17,
+      "upper": 17
+    }
+  ]
+}
