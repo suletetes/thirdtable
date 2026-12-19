@@ -3,7 +3,7 @@
 // never uses storage or cookies, and never sends a message to the parent.
 // It accepts one-way public snapshots from the review console.
 
-const CONSOLE_ORIGINS = Object.freeze(['http://127.0.0.1:8080', 'http://localhost:8080', 'https://suletetes.github.io']);
+const CONSOLE_ORIGINS = Object.freeze(['http://127.0.0.1:8080', 'http://localhost:8080', 'https://suletetes.github.io', 'https://console-five-omega.vercel.app']);
 const FIXTURE_RETRIEVED_AT = '2026-12-19T09:00:00Z';
 const PUBLISHER_ORIGINS = Object.freeze({
   foundation: 'http://127.0.0.1:8081',
