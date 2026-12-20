@@ -9,7 +9,7 @@
     ]
   },
   "llm_config": {
-    "model_name": "qwen2.5:1.5b"
+    "model_name": "nvidia/nemotron-3.5-lightning:free"
   },
   "max_steps": 8,
   "commondefs": {
