@@ -93,7 +93,7 @@ node tools/publish-check.mjs sites/clinic
 | Community | https://third-table-community.vercel.app/ |
 | Archive | https://third-table-archive.vercel.app/ |
 
-Source repository: https://github.com/suletetes/thirdtable. Runtime pinned at upstream commit `588a6b1` (Apache-2.0). A secondary GitHub Pages console runs at https://suletetes.github.io/thirdtable/.
+Source repository: https://github.com/suletetes/thirdtable. Runtime pinned at upstream commit `588a6b1` (Apache-2.0).
 
 ## Design contract
 

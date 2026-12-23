@@ -1,13 +1,13 @@
-# Third Table · generated public deployment
+# Third Table · generated deployment copy
 
-Generated deployment copy for the secondary GitHub Pages console. Do not edit by hand.
+Generated application bundle for static hosting. Do not edit by hand.
 
 | Unit | Origin | Base path |
 |---|---|---|
-| Review console | https://suletetes.github.io | /thirdtable/ (GitHub Pages, `gh-pages` branch) |
-| Private worksheet | https://third-table-worksheet.vercel.app | Vercel, configured cross-origin |
-| Foundation | https://fastly.jsdelivr.net | /gh/suletetes/thirdtable@main/deploy/sites/foundation/ |
-| Community | https://gcore.jsdelivr.net | /gh/suletetes/thirdtable@main/deploy/sites/community/ |
-| Archive | https://testingcf.jsdelivr.net | /gh/suletetes/thirdtable@main/deploy/sites/archive/ |
+| Review console | https://console-five-omega.vercel.app | / (Vercel) |
+| Private worksheet | https://third-table-worksheet.vercel.app | / (Vercel) |
+| Foundation | https://third-table-foundation.vercel.app | /releases/ |
+| Community | https://third-table-community.vercel.app | /releases/ |
+| Archive | https://third-table-archive.vercel.app | /releases/ |
 
-The primary deployment uses Vercel for all five origins with real CSP and CORS response headers. Vercel project settings are in `hosting/vercel/`.
+Vercel project header templates are in `hosting/vercel/`. The `gh-pages` branch contains an earlier console snapshot for reference.

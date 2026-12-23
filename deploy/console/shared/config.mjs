@@ -3,7 +3,7 @@
 // deployment replaces these with separate HTTPS origins; nothing else changes.
 
 export const CONFIG = Object.freeze({
-  consoleOrigin: 'https://suletetes.github.io',
+  consoleOrigin: 'https://console-five-omega.vercel.app',
   worksheetOrigin: 'https://third-table-worksheet.vercel.app',
   reviewScope: Object.freeze({
     universe: 'north-2026-tutoring-register-v1',

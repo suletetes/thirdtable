@@ -8,7 +8,7 @@
       "id": "C1",
       "revision": 1,
       "published": "2026-11-02",
-      "source": "https://gcore.jsdelivr.net/gh/suletetes/thirdtable@main/deploy/sites/community/releases/C1-1.html",
+      "source": "http://127.0.0.1:8082/releases/C1-1.html",
       "scope": {
         "universe": "north-2026-tutoring-register-v1",
         "programme": "tutoring",
@@ -30,7 +30,7 @@
       "id": "C2",
       "revision": 1,
       "published": "2026-12-16",
-      "source": "https://gcore.jsdelivr.net/gh/suletetes/thirdtable@main/deploy/sites/community/releases/C2-1.html",
+      "source": "http://127.0.0.1:8082/releases/C2-1.html",
       "scope": {
         "universe": "north-2026-tutoring-register-v1",
         "programme": "tutoring",

@@ -6,9 +6,7 @@
       "front_man": "review_guide",
       "hocon": "./release_review.network.json",
       "description": "Ask which public publisher catalogues cover this census, what scope they declare, and which sources you have consented to. The private draft stays in the worksheet.",
-      "tags": [
-        "agentified-website"
-      ],
+      "tags": ["agentified-website"],
       "sample_queries": [
         "Which public releases cover this census?",
         "What scope does the foundation catalogue declare?",
@@ -18,19 +16,19 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://generativelanguage.googleapis.com",
-    "byok_router": "https://generativelanguage.googleapis.com",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
     "mock": false
   },
   "allowed_peers": [
-    "https://third-table-foundation.vercel.app",
-    "https://third-table-community.vercel.app",
-    "https://third-table-archive.vercel.app"
+    "http://127.0.0.1:8081",
+    "http://127.0.0.1:8082",
+    "http://127.0.0.1:8083"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls only the configured public publisher origins after the visitor agrees, plus page-local actions."
+    "note": "Calls only the configured publisher origins after the visitor agrees, plus page-local actions."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
@@ -48,10 +46,7 @@
       {
         "network": "release_review",
         "front_man": "review_guide",
-        "aliases": [
-          "release_review",
-          "review_guide"
-        ],
+        "aliases": ["release_review", "review_guide"],
         "url": "release_review"
       }
     ],
@@ -72,10 +67,6 @@
     "version": 1,
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
-    "agentTools": [
-      "list_catalogues",
-      "get_public_scope",
-      "get_consent_state"
-    ]
+    "agentTools": ["list_catalogues", "get_public_scope", "get_consent_state"]
   }
 }
