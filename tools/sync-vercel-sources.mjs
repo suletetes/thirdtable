@@ -1,0 +1,32 @@
+// Sync the current source files into the live Vercel project folders
+// while preserving their vercel.json and .vercel project links.
+import { cpSync, existsSync, mkdirSync, readdirSync, statSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+
+const root = process.cwd();
+const vercel = join(root, 'deploy', 'vercel');
+
+function syncDir(src, dst, skip = new Set()) {
+  mkdirSync(dst, { recursive: true });
+  for (const name of readdirSync(dst)) {
+    if (skip.has(name)) continue;
+    const target = join(dst, name);
+    const source = join(src, name);
+    if (!existsSync(source)) { rmSync(target, { recursive: true, force: true }); continue; }
+    if (statSync(source).isDirectory()) syncDir(source, target, skip);
+    else cpSync(source, target);
+  }
+  for (const name of readdirSync(src)) {
+    if (skip.has(name)) continue;
+    const source = join(src, name);
+    const target = join(dst, name);
+    if (!existsSync(target)) cpSync(source, target, { recursive: true });
+  }
+}
+
+const keep = new Set(['vercel.json', '.vercel']);
+syncDir(join(root, 'deploy', 'console'), join(vercel, 'console'), keep);
+for (const id of ['foundation', 'community', 'archive']) {
+  syncDir(join(root, 'sites', id), join(vercel, 'publishers', id), keep);
+}
+console.log('synced console and publisher project folders');

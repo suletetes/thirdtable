@@ -31,7 +31,7 @@ const PUBLISHERS = [
 const WORKSHEET_HOST = 'cdn.jsdelivr.net';
 
 const CONSOLE_FILES = [
-  'index.html', 'style.css', 'console.mjs', 'assistant.css', 'site.js', 'site-actions.js',
+  'index.html', 'style.css', 'console.mjs', 'assistant.css', 'site.js', 'site-actions.js', 'favicon.svg',
   'agent-manifest.json', 'release_review.network.json', 'release_review.hocon', 'links.json', 'agent-mcp.json',
   'runtime', 'bridge', '.well-known',
 ];
