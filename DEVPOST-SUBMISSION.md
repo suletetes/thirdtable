@@ -76,6 +76,8 @@ Upload the images in `docs/evidence/screenshots/` (all captured from the live Ve
 
 For the image carousel, lead with `console.png`, then `worksheet.png`, then the three publisher pages.
 
+**Thumbnail:** `docs/diagrams/thumbnail.png` (or the vector `thumbnail.svg`) — a 16:9 card showing the canonical 18 / 1 / 7 / 3 results. Additional architecture views and the diagram generator are in `docs/diagrams/`.
+
 ## Additional tools or services built
 
 - **Publisher adapter** (`sites/publisher-adapter/`): a documented static publisher with a validation CLI (`node tools/publish-check.mjs <dir>`), installed and checked on a third origin.
