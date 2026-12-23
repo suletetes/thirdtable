@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Third Table mark">
+  <rect width="64" height="64" rx="12" fill="#172F30"/>
+  <rect x="13" y="28" width="10" height="24" rx="2" fill="#DFF3E7"/>
+  <rect x="27" y="12" width="10" height="40" rx="2" fill="#0B8A7B"/>
+  <rect x="41" y="22" width="10" height="30" rx="2" fill="#DFF3E7"/>
+  <line x1="9" y1="54" x2="55" y2="54" stroke="#F7F7F1" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

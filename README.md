@@ -1,51 +1,61 @@
 # Third Table
 
-A pre-publication review tool for small-cell statistical disclosure. The reviewer tests a proposed total against consented public reports inside an isolated browser worksheet, so the draft, the feasible sets and the decision never leave that origin.
+*What would this report reveal?*
 
-**Tagline:** What would this report reveal?
+A pre-publication review tool for small-cell statistical disclosure. A school data officer tests a proposed total against consented public reports inside an isolated browser worksheet, then chooses wording that answers the public question without revealing the withheld count.
 
-## Verified status
+![Third Table canonical review](docs/images/hero.svg)
 
-| Control | Evidence |
-|---|---|
-| Official conformance checker | PASS on `https://console-five-omega.vercel.app/` with a real request answered 200 by `models/gemini-3.8-flash` |
-| Node test suite | 35/35 passing, including 1,000 randomized cases against an independent exhaustive oracle |
-| Automated accessibility | Zero axe-core violations; keyboard order, focus rings, 320 px reflow, computed contrast, reduced motion and forced colours verified in Chrome |
-| Privacy boundary | Byte-identical network traces for drafts 33 and 34; no cookie, no storage, no outbound fetch, no `postMessage`, mutually unreadable frames |
-| Local agent trace | Real Ollama model call with `review_guide` to `scope_reader` delegation in `docs/evidence/agent-trace-ollama-delegation.json` |
+**Live application:** https://console-five-omega.vercel.app/
 
-All demonstration data is fictional. The five-value rule is an illustrative policy, not a privacy guarantee.
+## Canonical result
 
-## Canonical result (TT-01)
+The mathematical engine computes every value in this table from the declared constraints. Nothing is hardcoded in the interface.
 
-Computed by the engine, not hardcoded in the interface:
+| Stage | Possible Grade 7 values | Meaning |
+|---|---|---|
+| F1 + C1 baseline | 18 | Before any new release |
+| Exact proposed total 34 | 1 | Exact disclosure, hold this draft |
+| Threshold statement "reached 30" | 7 | Answers the question under the example rule |
+| Archive H1 added | 3 | Prior exposure detected, earlier decision withdrawn |
 
-| Stage | Possible Grade 7 values |
-|---|---|
-| F1 + C1 baseline | 18 |
-| Exact proposed total 34 | 1 |
-| Threshold statement "reached 30" | 7 |
-| Archive H1 added (total >= 34) | 3 |
-
-Once the archive is known, the baseline fails the illustrative rule and the product escalates. Withholding cannot undo prior public exposure.
+When an archived bulletin narrows the baseline, the product escalates immediately and withdraws the prior recommendation. Withholding cannot undo public knowledge.
 
 ## Architecture
 
+![Request flow](docs/diagrams/01-request-flow.svg)
+
+![Privacy boundary](docs/diagrams/02-privacy-boundary.svg)
+
+![Revision state](docs/diagrams/03-revision-state.svg)
+
 | Component | Location | Responsibility |
 |---|---|---|
-| Review console | `index.html`, `console.mjs`, `style.css` | Consent cards, bounded catalogue reads, scope matching, official runtime mount |
-| Private worksheet | `worksheet/` | Draft entry, exact solver, revision state, redacted method note |
-| Shared contract | `shared/` | Strict JSON parser, `tt.release/1` and `tt.catalogue/1` schemas, deployment config |
+| Review console | `index.html`, `console.mjs`, `style.css` | Consent cards, bounded catalogue reads, strict scope matching, official runtime mount |
+| Private worksheet | `worksheet/` | Draft entry, exact integer solver, revision state, redacted method note |
+| Shared contract | `shared/` | Duplicate-key-rejecting JSON parser, `tt.release/1` and `tt.catalogue/1` schemas, deployment config |
 | Publisher origins | `sites/{foundation,community,archive}/` | Human registers, codebooks, CORS-readable catalogues |
-| Official runtime | `runtime/`, `release_review.hocon`, `agent-manifest.json`, `bridge/` | Two-agent `review_guide` / `scope_reader` network, three read-only site actions |
+| Official runtime | `runtime/`, `release_review.hocon`, `agent-manifest.json`, `bridge/` | `review_guide` front agent, `scope_reader` specialist, three read-only site actions |
 | Tooling | `tools/` | Dev server, worksheet bundler, publisher adapter checker, public build generator |
-| Tests and docs | `tests/`, `docs/`, `docs/diagrams/` | 5 test suites, verification log, upstream pin, pure SVG architecture views |
+| Tests and docs | `tests/`, `docs/` | Five test suites, verification log, upstream pin, pure SVG diagrams |
 
-The console reads only public configuration and consent state. It has no draft fields. The worksheet accepts validated public snapshots one way and sends nothing back to the parent.
+The console has no draft fields. It accepts public records only and never reads the private worksheet. The worksheet receives validated public snapshots one way and sends nothing back, not even a result code or frame height.
+
+## Verified engineering controls
+
+| Control | Observed evidence |
+|---|---|
+| Official conformance checker | PASS on the public deployment with a real request answered 200 by `models/gemini-3.8-flash` |
+| Node test suite | 35/35 passing, including 1,000 randomized cases against an independent exhaustive oracle |
+| Browser accessibility | Zero axe-core violations; keyboard order, focus rings, 320 px reflow, computed contrast, reduced motion and forced colours verified in Chrome |
+| Private boundary | Byte-identical network traces for drafts 33 and 34; no cookie, no storage, no outbound fetch, no `postMessage`, mutually unreadable frames |
+| Agent delegation | Real Ollama trace with `review_guide` calling `scope_reader` and registered read actions in `docs/evidence/agent-trace-ollama-delegation.json` |
+
+Full command output and environment details are in `docs/verification.md`.
 
 ## Run locally
 
-Node 22 or newer. No packages, API keys or external services are required for the deterministic core.
+Node 22 or newer. No packages or external services are needed for the deterministic core.
 
 ```sh
 node tools/serve.mjs
@@ -60,9 +70,9 @@ node tools/serve.mjs
 | Archive | http://127.0.0.1:8083 |
 | Adapter example | http://127.0.0.1:8084 |
 
-The worksheet uses `localhost` while the console uses `127.0.0.1` on purpose: the official runtime copies local keys into a cookie that ignores ports, so distinct host names keep that cookie away from the private origin.
+The worksheet uses `localhost` while the console uses `127.0.0.1`. On loopback hosts, the official runtime shares saved setups through a host cookie that ignores ports, so distinct host names keep the console's key away from the private origin by design.
 
-For a local assistant, run Ollama and paste `qwen2.5:1.5b` plus `http://127.0.0.1:11434/v1` into the runtime's AI model settings.
+For a local assistant, run Ollama, enter `qwen2.5:1.5b` and `http://127.0.0.1:11434/v1` in the runtime's AI model settings.
 
 ## Test
 
@@ -72,7 +82,7 @@ node tools/build-worksheet.mjs --check
 node tools/publish-check.mjs sites/clinic
 ```
 
-`TEST-RESULTS.txt` records the last full TAP run. `docs/verification.md` records browser, conformance and accessibility evidence.
+`TEST-RESULTS.txt` records the last full TAP run. `node tools/generate_svg_views.mjs` regenerates the pure SVG architecture diagrams.
 
 ## Public deployment
 
@@ -84,17 +94,16 @@ node tools/publish-check.mjs sites/clinic
 | Community | https://third-table-community.vercel.app/ |
 | Archive | https://third-table-archive.vercel.app/ |
 
-Source repository: https://github.com/suletetes/thirdtable. Each origin serves real CSP, CORS, no-referrer and no-store headers. A secondary GitHub Pages console exists at https://suletetes.github.io/thirdtable/ and frames the Vercel worksheet.
+Source repository: https://github.com/suletetes/thirdtable. Runtime pinned at upstream commit `588a6b1` (Apache-2.0). The secondary GitHub Pages console is at https://suletetes.github.io/thirdtable/, generated by `node tools/build-public.mjs`.
 
-The official checker was run at pinned upstream commit `588a6b1` (Apache-2.0). See `docs/UPSTREAM.md` and `docs/deployment.md`.
-
-## Privacy contract and limits
+## Design contract
 
 - One declared protected cell (Grade 7), with Grade 6 and Grade 8 explicitly listed as unreviewed.
-- Exact integer bounds only, over a three-way disjoint partition with a public 0 to 40 bound per grade.
-- Agents see public material only. The draft total, minimum rule, feasible sets, witnesses and decision never enter a prompt, URL, header, analytics event or bridge message.
-- The worksheet has no network, no storage, no cookies, no parent messages and a SHA-256 hash-pinned CSP. It does not defend against a hostile browser extension, a compromised host or screen capture.
-- Distinct origins are a technical boundary, not institutional independence. All five origins share one author and fictional fixtures.
-- No autonomous publishing, compliance certificate or universal safety score.
+- Exact integer bounds over a three-way disjoint partition, with a public 0 to 40 bound per grade.
+- All agents read public material. The draft total, minimum rule, feasible sets, witnesses and decision stay inside the private origin.
+- The worksheet runs with a SHA-256 hash-pinned CSP, no network, no storage, no cookies and no messages outward.
+- No autonomous publishing tool is registered. The reviewer owns the final release decision.
+- The five-value minimum is an illustrative exercise rule. This scoped review compares candidate wordings against declared constraints.
+- All five origins are published from one repository with fictional exercise fixtures. Distinct origins provide a technical boundary for the private worksheet and consented publisher reads.
 
-Open items are recorded honestly in `TASKS.md`: publisher agent networks, a complete screen-reader task, outside-developer installation, usability sessions and the human demo video.
+Milestones and their evidence are tracked in `TASKS.md`. Documentation for each area lives in `docs/README.md`, `worksheet/README.md`, `sites/publisher-adapter/README.md`, `tests/README.md`, `tools/README.md` and `shared/README.md`.
