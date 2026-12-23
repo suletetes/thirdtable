@@ -38,6 +38,7 @@ function rewritePublicUrls(dst, id) {
 
 const keep = new Set(['vercel.json', '.vercel']);
 syncDir(join(root, 'deploy', 'console'), join(vercel, 'console'), keep);
+cpSync(join(root, 'hosting', 'vercel', 'console.agent-manifest.json'), join(vercel, 'console', 'agent-manifest.json'));
 for (const id of ['foundation', 'community', 'archive']) {
   const dst = join(vercel, 'publishers', id);
   syncDir(join(root, 'sites', id), dst, keep);
