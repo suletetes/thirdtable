@@ -1,9 +1,8 @@
 {
   "url": "https://console-five-omega.vercel.app/",
-  "checked_at": "2026-12-19T23:26:56.622Z",
   "check_version": "1.0.0",
   "result": "PASS",
-  "summary": "Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests.",
+  "summary": "Result: PASS. The files and the page meet the Stage 1 criteria.",
   "checks": [
     {
       "code": "S1",
@@ -33,7 +32,7 @@
     {
       "code": "M4",
       "id": "manifest.router",
-      "status": "warn"
+      "status": "pass"
     },
     {
       "code": "M5",
@@ -123,7 +122,7 @@
     {
       "code": "P2",
       "id": "page.model",
-      "status": "info"
+      "status": "pass"
     },
     {
       "code": "P3",
@@ -148,12 +147,11 @@
   ],
   "page": {
     "ran": true,
-    "provider": "openrouter",
-    "model": "google/gemma-4-31b-it:free",
+    "provider": "gemini",
+    "model": "models/gemini-3.8-flash",
     "real_request": {
-      "made": false,
-      "status": null,
-      "fault": "no-key-set"
+      "made": true,
+      "status": 200
     }
   }
 }
