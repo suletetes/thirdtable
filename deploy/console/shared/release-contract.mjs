@@ -1,7 +1,7 @@
 // Third Table · portable public record contract (release protocol v1)
 // Single source of truth: imported by the review console, inlined into the
-// private worksheet bundle by tools/build-worksheet.mjs, and exercised by
-// tests/contract.test.mjs. No dependencies, no network, no DOM.
+// private worksheet bundle, and exercised by tests/contract.test.mjs.
+// No dependencies, no network, no DOM.
 
 export class ContractError extends Error {
   constructor(message, field = null) {

@@ -4,3 +4,17 @@ node_modules/
 *.out
 deploy/vercel/
 .env
+
+# Internal planning, evidence and build tooling
+ThirdTable-Master-v1.1.md
+TASKS.md
+SPEC.md
+PROJECT-STORY.md
+tools/generate_svg_views.mjs
+tools/generate_diagrams.py
+tools/build-worksheet.mjs
+tools/build-public.mjs
+docs/verification.md
+docs/UPSTREAM.md
+docs/deployment.md
+devpost.txt

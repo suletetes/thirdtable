@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pLZVPtHRqwh7U7cSCc+qB/nKJlByrHRGveqcXiPUSYc='; style-src 'sha256-XPxiz1QJTdVt1Ifuo4FGieMEniHXzKA9cfx+rnQzmEk='; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; child-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Dgoi2HqzmeWf8AZ7MCMqLA9suR4UkZGVk8BH0Cr6KEE='; style-src 'sha256-XPxiz1QJTdVt1Ifuo4FGieMEniHXzKA9cfx+rnQzmEk='; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; child-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Third Table · Private worksheet</title>
 <style>:root {
   --paper: #f7f7f1;
@@ -237,8 +237,8 @@ summary { cursor: pointer; font-weight: 600; min-height: 32px; }
 <script>// ---- shared/release-contract.mjs ----
 // Third Table · portable public record contract (release protocol v1)
 // Single source of truth: imported by the review console, inlined into the
-// private worksheet bundle by tools/build-worksheet.mjs, and exercised by
-// tests/contract.test.mjs. No dependencies, no network, no DOM.
+// private worksheet bundle, and exercised by tests/contract.test.mjs.
+// No dependencies, no network, no DOM.
 
 class ContractError extends Error {
   constructor(message, field = null) {
@@ -912,7 +912,7 @@ function provenanceError(provenance) {
   let origin;
   try { origin = new URL(provenance.origin).origin; } catch { return 'provenance.origin must be an origin'; }
   if (origin !== provenance.origin) return 'provenance.origin must be a bare origin';
-  if (typeof provenance.releasePathPrefix !== 'string' || !/^\/[A-Za-z0-9._/-]*$/.test(provenance.releasePathPrefix)) return 'provenance.releasePathPrefix is invalid';
+  if (typeof provenance.releasePathPrefix !== 'string' || !/^\/[A-Za-z0-9._@/-]*$/.test(provenance.releasePathPrefix)) return 'provenance.releasePathPrefix is invalid';
   if (typeof provenance.retrievedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(provenance.retrievedAt)) return 'provenance.retrievedAt must be an ISO instant';
   if (typeof provenance.sourceId !== 'string' || !SOURCE_ID.test(provenance.sourceId)) return 'provenance.sourceId is invalid';
   if (typeof provenance.archive !== 'boolean') return 'provenance.archive must be boolean';

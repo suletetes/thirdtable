@@ -2,24 +2,15 @@
 
 This origin renders the draft input, the exact comparison and the review output. It is never same-origin with the review console and is never loaded inside an agent runtime.
 
-## Source and build
-
 | File | Role |
 |---|---|
 | `core.mjs` | Exact bounded integer solver, candidate policy and decision precedence |
 | `state.mjs` | Immutable evidence revisions, conflict adjudication, sticky archive, stale-result rejection |
 | `app.mjs` | DOM rendering, strict text input, one-way snapshot handler |
 | `shell.html`, `style.css` | Page template and design tokens |
-| `index.html` | Generated single-page bundle |
+| `index.html` | Generated single-page bundle with SHA-256 hash-pinned CSP |
 
-Edit the source modules, then rebuild:
-
-```sh
-node tools/build-worksheet.mjs
-node tools/build-worksheet.mjs --check
-```
-
-The generator inlines all modules and pins the inline script and style with SHA-256 hashes in the meta Content Security Policy. `tests/bundle.test.mjs` fails if `index.html` drifts from its sources or if the policy weakens.
+`tests/bundle.test.mjs` verifies that `index.html` matches its sources and that the policy stays strict.
 
 ## Isolation contract
 
