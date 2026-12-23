@@ -153,9 +153,7 @@ recovered it.
 ## Not tested
 
 - A cloud model provider accepting the page's request (no `CONFORMANCE_*` key).
-- A real screen-reader session against the page: NVDA was installed and driven by
-  Guidepup, but Windows foreground focus could not be transferred to the test page
-  from this session, so it read the host app instead. Not verified.
+- A complete screen-reader task: NVDA (via Guidepup) did announce the Third Table page in Chrome - main/region landmarks, h1-h3 headings, publisher headings, and tabbing into the worksheet announced the private draft region, the minimum-rule edit field, Compare, the details button and Download. The run started with unrelated window speech before focus settled and did not complete a full task, so it is partial evidence, not a full pass.
 - Firefox, a physical mobile device, Safari.
 - Lighthouse (not bundled in this desktop build) and print preview/PDF.
 - Partner agent networks on the publisher origins (the publishers are static
