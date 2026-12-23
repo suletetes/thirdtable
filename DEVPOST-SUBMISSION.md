@@ -62,9 +62,19 @@ https://console-five-omega.vercel.app/
 
 (Worksheet: https://third-table-worksheet.vercel.app/ · Publishers: https://third-table-foundation.vercel.app/, https://third-table-community.vercel.app/, https://third-table-archive.vercel.app/)
 
-## Screenshot
+## Screenshot of your website
 
-Add a fresh screenshot of the console at 1280 px and, if the carousel allows, the worksheet's private comparison. Existing captures are in the browser export cache; a new one should be taken from the live URL before submitting.
+Upload the images in `docs/evidence/screenshots/` (all captured from the live Vercel origins):
+
+| File | Origin / view |
+|---|---|
+| `console.png` | Review console — https://console-five-omega.vercel.app/ |
+| `worksheet.png` | Isolated private worksheet — https://third-table-worksheet.vercel.app/ |
+| `foundation.png` | Foundation publisher register — https://third-table-foundation.vercel.app/ |
+| `community.png` | Community publisher register — https://third-table-community.vercel.app/ |
+| `archive.png` | Archive publisher register — https://third-table-archive.vercel.app/ |
+
+For the image carousel, lead with `console.png`, then `worksheet.png`, then the three publisher pages.
 
 ## Additional tools or services built
 
