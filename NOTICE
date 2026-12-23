@@ -1,0 +1,13 @@
+Third Table
+Copyright 2026 suletetes
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party notices
+-------------------
+The `runtime/` directory contains the browser runtime from
+https://github.com/cognizant-ai-labs/agentic-web (Apache-2.0), pinned at commit
+588a6b150af31d513a3a8df1be2349d51eabeb58. Its licence is preserved in
+`runtime/LICENSE.txt`.
+
+All exercise data, publishers and counts in this repository are fictional.
