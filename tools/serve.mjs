@@ -47,7 +47,7 @@ const CONSOLE_CSP = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  `connect-src 'self' http://127.0.0.1:11434 ${CONSOLE_ORIGIN} http://127.0.0.1:8081 http://127.0.0.1:8082 http://127.0.0.1:8083 http://127.0.0.1:8084 https://openrouter.ai`,
+  `connect-src 'self' http://127.0.0.1:11434 ${CONSOLE_ORIGIN} http://127.0.0.1:8081 http://127.0.0.1:8082 http://127.0.0.1:8083 http://127.0.0.1:8084 https://generativelanguage.googleapis.com https://openrouter.ai`,
   `frame-src 'self' ${WORKSHEET_ORIGIN} http://127.0.0.1:8081 http://127.0.0.1:8082 http://127.0.0.1:8083`,
   "img-src 'self' data:",
   "font-src 'self'",

@@ -1,4 +1,4 @@
-# Third Table — Project Story
+# Third Table: Project Story
 
 *What would this report reveal?*
 
@@ -27,7 +27,7 @@ Let \(a, b, c\) be the Grade 6, 7 and 8 counts, each a non-negative integer at m
 | Community C2 | 17 tutoring visits in a different week | Excluded: different measure and period |
 | Archive H1 | \(a + b + c \ge 34\) | Added during extended review |
 
-From F1 and C1, \(a = 17 - b\) and \(c = 19 - b\), so \(t = a+b+c = 36 - b\). Non-negativity leaves \(b \in \{0, \dots, 17\}\) — **18 possible values**. Testing a private exact total of 34 gives \(b = 2\), **one value**. A threshold statement "reached 30" leaves \(b \in \{0, \dots, 6\}\) — **seven values**, and forces the answer "yes". Adding H1 gives \(b \in \{0, 1, 2\}\) — **three values** even with no new draft. Withholding cannot repair that prior exposure, and the exact draft still makes it worse (one value).
+From F1 and C1, \(a = 17 - b\) and \(c = 19 - b\), so \(t = a+b+c = 36 - b\). Non-negativity leaves \(b \in \{0, \dots, 17\}\), giving **18 possible values**. Testing a private exact total of 34 gives \(b = 2\), **one value**. A threshold statement "reached 30" leaves \(b \in \{0, \dots, 6\}\), giving **seven values**, and forces the answer "yes". Adding H1 gives \(b \in \{0, 1, 2\}\), giving **three values** even with no new draft. Withholding cannot repair that prior exposure, and the exact draft still makes it worse (one value).
 
 To make the ambiguity tangible, the worksheet shows two compatible fictional populations, \((17, 0, 19)\) and \((11, 6, 13)\), both consistent with F1, C1 and the threshold statement. Neither is labelled the real register. Once H1 arrives, the second becomes impossible and is replaced by \((15, 2, 17)\). Two examples do not prove anonymity; the full feasible set determines the verdict.
 

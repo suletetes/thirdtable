@@ -1,15 +1,15 @@
-# Third Table — execution ledger (v1.1)
+# Third Table: execution ledger (v1.1)
 Status: partial implementation, not submission ready. Dependencies refer to task IDs. Original master remains authoritative except explicit changes below.
 
 Last evidence pass: 2026-12-20. Evidence: `TEST-RESULTS.txt` (34/34 Node tests), `docs/verification.md` (browser, conformance and accessibility checks), `docs/UPSTREAM.md` (runtime pin), `docs/deployment.md` (origin/header matrix), `docs/evidence/` (real model trace).
 
 | ID | Priority | Task / acceptance evidence | Depends | Status |
 |---|---|---|---|---|
-| T01 | P0 | Pin official runtime SHA, inspect skill and generate network artifacts | — | Done: pinned `588a6b1` (Apache-2.0); official `build_network.mjs` generated the network, manifest, bridge and discovery artifacts |
-| T02 | P0 | Implement bounded solver; independent oracle and TT-01 | — | Done: tested against the exhaustive oracle on 1,000 cases |
+| T01 | P0 | Pin official runtime SHA, inspect skill and generate network artifacts | None | Done: pinned `588a6b1` (Apache-2.0); official `build_network.mjs` generated the network, manifest, bridge and discovery artifacts |
+| T02 | P0 | Implement bounded solver; independent oracle and TT-01 | None | Done: tested against the exhaustive oracle on 1,000 cases |
 | T03 | P0 | Separate exact compatibility from alternative predicates; precedence and ranking | T02 | Done: full precedence tested, exact total never used in alternatives |
 | T04 | P0 | Build isolated worksheet with no network, no parent messages | T02 | Done locally: separate origin, CSP blocks fetch, parent unreadable, no messages out; browser verified |
-| T05 | P0 | Build strict public record schema and scope matcher; reject duplicate keys and mismatched measures | — | Done: strict parser, exact key sets, scope matcher with field reasons |
+| T05 | P0 | Build strict public record schema and scope matcher; reject duplicate keys and mismatched measures | None | Done: strict parser, exact key sets, scope matcher with field reasons |
 | T06 | P0 | Publish foundation and community on distinct origins; canonical records and human pages | T05 | Done for static publishers: three local origins and four public CDN origins, canonical records and human pages; CDN origins are mirrors of one repository, not independent institutions |
 | T07 | P0 | Public front agent delegates to specialist and registered read; actual provider trace | T01,T06 | Verified locally: `review_guide` delegated to `scope_reader`, called `website_*` reads, and a real Ollama provider trace was exported; cloud-provider trace and publisher agent networks remain open |
 | T08 | P0 | Consent before any origin contact; deny redirects and prefetch | T06,T07 | Verified locally: zero publisher requests before consent, one per approved origin, decline sends nothing, no prefetch; redirect refusal is code-enforced only |
