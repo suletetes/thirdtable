@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "community_register",
+  "front_man": "community_guide",
+  "available": false,
+  "reason": "Static bundle; a public MCP facade requires an application host."
+}

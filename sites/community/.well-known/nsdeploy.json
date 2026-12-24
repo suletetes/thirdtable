@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "community_register",
+      "front_man": "community_guide",
+      "aliases": [
+        "community_register",
+        "community_guide"
+      ],
+      "url": "community_register"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "archive_register"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

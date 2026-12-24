@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "archive_register",
+      "front_man": "archive_guide",
+      "aliases": [
+        "archive_register",
+        "archive_guide"
+      ],
+      "url": "archive_register"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

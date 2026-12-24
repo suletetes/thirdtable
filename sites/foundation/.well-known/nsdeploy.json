@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "foundation_register",
+      "front_man": "foundation_guide",
+      "aliases": [
+        "foundation_register",
+        "foundation_guide"
+      ],
+      "url": "foundation_register"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

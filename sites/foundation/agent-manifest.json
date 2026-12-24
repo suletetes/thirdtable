@@ -1,0 +1,76 @@
+{
+  "brand": "Third Table · foundation register",
+  "networks": [
+    {
+      "name": "foundation_register",
+      "front_man": "foundation_guide",
+      "hocon": "./foundation_register.network.json",
+      "description": "Public release register for the foundation publisher in the Third Table tutoring census exercise.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which releases cover the tutoring census?",
+        "What does each release say?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com",
+    "byok_router": "https://generativelanguage.googleapis.com",
+    "mock": false
+  },
+  "allowed_peers": [
+    "https://console-five-omega.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Public reads only, after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "foundation_register",
+    "front_man": "foundation_guide",
+    "available": false,
+    "reason": "Static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#06665b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "foundation_register",
+        "front_man": "foundation_guide",
+        "aliases": [
+          "foundation_register",
+          "foundation_guide"
+        ],
+        "url": "foundation_register"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_releases",
+      "get_release"
+    ]
+  }
+}
