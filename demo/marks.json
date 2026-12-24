@@ -1,0 +1,87 @@
+{
+  "app": "https://console-five-omega.vercel.app/",
+  "captions": [
+    {
+      "id": "home",
+      "text": "Review overlapping public reports before releasing a statistic."
+    },
+    {
+      "id": "consent",
+      "text": "No request reaches a publisher until you allow that origin."
+    },
+    {
+      "id": "import",
+      "text": "Validated public facts cross one way into the private worksheet."
+    },
+    {
+      "id": "exact",
+      "text": "18 possible Grade 7 counts before publication. This exact draft leaves one."
+    },
+    {
+      "id": "threshold",
+      "text": "A threshold statement restores 7 values and answers the question."
+    },
+    {
+      "id": "witnesses",
+      "text": "Two compatible example populations fit every reviewed report."
+    },
+    {
+      "id": "archive",
+      "text": "Add the archive. 18 becomes 3. Already exposed under this rule."
+    },
+    {
+      "id": "note",
+      "text": "A fixed method note downloads locally. No private value leaves the worksheet."
+    }
+  ],
+  "marks": [
+    {
+      "id": "home",
+      "captionId": "home",
+      "ms": 3772,
+      "at": "2026-12-24T18:24:12.483Z"
+    },
+    {
+      "id": "consent",
+      "captionId": "consent",
+      "ms": 10593,
+      "at": "2026-12-24T18:24:19.304Z"
+    },
+    {
+      "id": "import",
+      "captionId": "import",
+      "ms": 15897,
+      "at": "2026-12-24T18:24:24.608Z"
+    },
+    {
+      "id": "exact",
+      "captionId": "exact",
+      "ms": 20975,
+      "at": "2026-12-24T18:24:29.686Z"
+    },
+    {
+      "id": "threshold",
+      "captionId": "threshold",
+      "ms": 27392,
+      "at": "2026-12-24T18:24:36.103Z"
+    },
+    {
+      "id": "witnesses",
+      "captionId": "witnesses",
+      "ms": 33627,
+      "at": "2026-12-24T18:24:42.338Z"
+    },
+    {
+      "id": "archive",
+      "captionId": "archive",
+      "ms": 42851,
+      "at": "2026-12-24T18:24:51.562Z"
+    },
+    {
+      "id": "note",
+      "captionId": "note",
+      "ms": 49523,
+      "at": "2026-12-24T18:24:58.234Z"
+    }
+  ]
+}
