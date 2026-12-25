@@ -3,7 +3,8 @@
 #   powershell -ExecutionPolicy Bypass -File demo\run.ps1
 $ErrorActionPreference = 'Stop'
 node demo/record.mjs
-powershell -ExecutionPolicy Bypass -File demo/narrate.ps1
+python demo/narrate.py
+python demo/make-bed.py
 powershell -ExecutionPolicy Bypass -File demo/render.ps1
 powershell -ExecutionPolicy Bypass -File demo/qa-extract.ps1
 $ffprobeCmd = Get-Command ffprobe -ErrorAction SilentlyContinue

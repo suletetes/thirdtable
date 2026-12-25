@@ -1,87 +1,105 @@
 {
   "app": "https://console-five-omega.vercel.app/",
-  "captions": [
-    {
-      "id": "home",
-      "text": "Review overlapping public reports before releasing a statistic."
-    },
-    {
-      "id": "consent",
-      "text": "No request reaches a publisher until you allow that origin."
-    },
-    {
-      "id": "import",
-      "text": "Validated public facts cross one way into the private worksheet."
-    },
-    {
-      "id": "exact",
-      "text": "18 possible Grade 7 counts before publication. This exact draft leaves one."
-    },
-    {
-      "id": "threshold",
-      "text": "A threshold statement restores 7 values and answers the question."
-    },
-    {
-      "id": "witnesses",
-      "text": "Two compatible example populations fit every reviewed report."
-    },
-    {
-      "id": "archive",
-      "text": "Add the archive. 18 becomes 3. Already exposed under this rule."
-    },
-    {
-      "id": "note",
-      "text": "A fixed method note downloads locally. No private value leaves the worksheet."
-    }
-  ],
+  "publisher": "https://third-table-foundation.vercel.app/",
   "marks": [
     {
+      "id": "hook",
+      "chapter": "00 / THE REVEAL",
+      "head": "18 -> 1",
+      "sub": "An exact total resolves the withheld cell",
+      "tick": 1798215890302,
+      "ms": 7644,
+      "at": "2026-12-25T16:24:50.302Z"
+    },
+    {
       "id": "home",
-      "captionId": "home",
-      "ms": 3772,
-      "at": "2026-12-24T18:24:12.483Z"
+      "chapter": "01 / THE QUESTION",
+      "head": "One question. Three public registers.",
+      "sub": "Consent per origin",
+      "tick": 1798215894190,
+      "ms": 11532,
+      "at": "2026-12-25T16:24:54.190Z"
     },
     {
       "id": "consent",
-      "captionId": "consent",
-      "ms": 10593,
-      "at": "2026-12-24T18:24:19.304Z"
+      "chapter": "02 / CONSENT",
+      "head": "Consent per origin",
+      "sub": "Declining sends nothing",
+      "tick": 1798215899871,
+      "ms": 17213,
+      "at": "2026-12-25T16:24:59.871Z"
+    },
+    {
+      "id": "publisher",
+      "chapter": "03 / PUBLISHER",
+      "head": "Named agent network",
+      "sub": "foundation_register on its own origin",
+      "tick": 1798215902342,
+      "ms": 19684,
+      "at": "2026-12-25T16:25:02.342Z"
     },
     {
       "id": "import",
-      "captionId": "import",
-      "ms": 15897,
-      "at": "2026-12-24T18:24:24.608Z"
+      "chapter": "04 / EVIDENCE",
+      "head": "One-way import",
+      "sub": "Validated public facts only",
+      "tick": 1798215907152,
+      "ms": 24494,
+      "at": "2026-12-25T16:25:07.152Z"
     },
     {
       "id": "exact",
-      "captionId": "exact",
-      "ms": 20975,
-      "at": "2026-12-24T18:24:29.686Z"
+      "chapter": "05 / COMPARISON",
+      "head": "18 possible counts",
+      "sub": "This exact draft leaves 1, so it is held",
+      "tick": 1798215909296,
+      "ms": 26638,
+      "at": "2026-12-25T16:25:09.296Z"
     },
     {
       "id": "threshold",
-      "captionId": "threshold",
-      "ms": 27392,
-      "at": "2026-12-24T18:24:36.103Z"
+      "chapter": "05 / COMPARISON",
+      "head": "7 values, question answered",
+      "sub": "Threshold statement meets the example rule",
+      "tick": 1798215911588,
+      "ms": 28930,
+      "at": "2026-12-25T16:25:11.588Z"
     },
     {
       "id": "witnesses",
-      "captionId": "witnesses",
-      "ms": 33627,
-      "at": "2026-12-24T18:24:42.338Z"
+      "chapter": "05 / COMPARISON",
+      "head": "Two compatible populations",
+      "sub": "Why the withheld cell is still unknown",
+      "tick": 1798215913875,
+      "ms": 31217,
+      "at": "2026-12-25T16:25:13.875Z"
     },
     {
       "id": "archive",
-      "captionId": "archive",
-      "ms": 42851,
-      "at": "2026-12-24T18:24:51.562Z"
+      "chapter": "06 / ARCHIVE",
+      "head": "18 -> 3",
+      "sub": "Earlier decision withdrawn",
+      "tick": 1798215918358,
+      "ms": 35700,
+      "at": "2026-12-25T16:25:18.358Z"
+    },
+    {
+      "id": "agent",
+      "chapter": "07 / AGENT",
+      "head": "Grounded agent turn",
+      "sub": "Public catalogues and declared scope via Gemini",
+      "tick": 1798215942338,
+      "ms": 59680,
+      "at": "2026-12-25T16:25:42.338Z"
     },
     {
       "id": "note",
-      "captionId": "note",
-      "ms": 49523,
-      "at": "2026-12-24T18:24:58.234Z"
+      "chapter": "08 / RECORD",
+      "head": "Fixed method note",
+      "sub": "No private value leaves the worksheet",
+      "tick": 1798215945136,
+      "ms": 62478,
+      "at": "2026-12-25T16:25:45.136Z"
     }
   ]
 }
