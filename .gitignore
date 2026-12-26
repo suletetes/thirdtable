@@ -19,18 +19,6 @@ docs/UPSTREAM.md
 docs/deployment.md
 devpost.txt
 
-# Demo intermediates
-demo/*.webm
-demo/video-path.txt
-demo/arialbd.ttf
-demo/arial.ttf
-demo/test-drawtext.png
-demo/segments/
-demo/audio/
-demo/captions/
-demo/scenes/
-demo/qa-frames/
-demo/card-*.png
-demo/*.mp3
-demo/frames.json
+# Demo pipeline and media are kept locally, not published to GitHub
+demo/
 
